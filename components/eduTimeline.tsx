@@ -1,16 +1,17 @@
 import { Badge } from "@/components/ui/badge";
 import { GraduationCap } from "lucide-react";
+import Reveal from "@/components/reveal";
 
 const education = [
   {
-    degree: "B.Tech,– JIIT-62",
-    duration: "2021 – 2025",
-    description: ["ECE", "CGPA: 6.7"],
+    degree: "B.Tech, ECE — JIIT-62, Noida",
+    duration: "Oct 2021 – Jul 2025",
+    description: ["Electronics & Communication Engineering", "CGPA: 6.7"],
   },
   {
-    degree: "12th – DPS Rajnagar",
-    duration: "2020 – 2021",
-    description: ["CBSE | PCM + CS", "Percentage: 89.2%"],
+    degree: "Senior Secondary — DPS Rajnagar, Ghaziabad",
+    duration: "Aug 2019 – Jul 2021",
+    description: ["CBSE | PCM + CS (Python)", "Percentage: 89.2%"],
   },
 ];
 
@@ -21,11 +22,14 @@ export default function EducationTimeline() {
         <GraduationCap size={24} className="text-neutral-400" />
         Education
       </h2>
-      {education.map((edu, i) => (
-        <div key={i} className="relative mt-4 sm:mt-10">
-          <TimelineCard {...edu} />
-        </div>
-      ))}
+      <div className="relative border-l border-neutral-700/70 pl-6 sm:pl-8">
+        {education.map((edu, i) => (
+          <Reveal key={i} delay={i * 0.08} className="relative mb-8 last:mb-0">
+            <span className="absolute -left-[31px] sm:-left-[39px] top-2 h-3 w-3 rounded-full bg-purple-400 ring-4 ring-purple-400/15" />
+            <TimelineCard {...edu} />
+          </Reveal>
+        ))}
+      </div>
     </section>
   );
 }
@@ -40,7 +44,7 @@ function TimelineCard({
   description: string[];
 }) {
   return (
-    <div className="bg-black/10 backdrop-blur-sm border h-[200px] border-neutral-700 rounded-xl p-5 transition hover:shadow-lg hover:border-neutral-500">
+    <div className="bg-black/10 backdrop-blur-sm border border-neutral-700 rounded-xl p-5 transition hover:shadow-lg hover:border-neutral-500 hover:bg-black/20">
       <h3 className="text-lg font-semibold text-neutral-100">{degree}</h3>
       <Badge className="bg-neutral-800 border-neutral-700 text-neutral-300 my-2">
         {duration}

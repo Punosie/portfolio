@@ -1,10 +1,9 @@
-// components/ParticlesBackground.tsx
+// components/particlesBackground.tsx
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import {
-  type Container,
   type ISourceOptions,
   MoveDirection,
   OutMode,
@@ -13,29 +12,42 @@ import { loadSlim } from "@tsparticles/slim";
 
 export default function ParticlesBackground() {
   const [init, setInit] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileQuery = window.matchMedia("(max-width: 640px)");
+    setReduceMotion(motionQuery.matches);
+    setIsMobile(mobileQuery.matches);
+
+    const onMotion = (e: MediaQueryListEvent) => setReduceMotion(e.matches);
+    const onMobile = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    motionQuery.addEventListener("change", onMotion);
+    mobileQuery.addEventListener("change", onMobile);
+
     initParticlesEngine(async (engine) => {
       await loadSlim(engine);
     }).then(() => setInit(true));
-  }, []);
 
-  const particlesLoaded = async (container?: Container): Promise<void> => {
-    console.log(container);
-  };
+    return () => {
+      motionQuery.removeEventListener("change", onMotion);
+      mobileQuery.removeEventListener("change", onMobile);
+    };
+  }, []);
 
   const options: ISourceOptions = useMemo(
     () => ({
       background: { color: { value: "#000000" } },
-      fpsLimit: 120,
+      fpsLimit: 60,
       interactivity: {
         events: {
-          onClick: { enable: true, mode: "push" },
-          onHover: { enable: true, mode: "repulse" },
+          onClick: { enable: !reduceMotion, mode: "push" },
+          onHover: { enable: !reduceMotion, mode: "repulse" },
         },
         modes: {
           push: { quantity: 4 },
-          repulse: { distance: 200, duration: 0.4 },
+          repulse: { distance: 160, duration: 0.4 },
         },
       },
       particles: {
@@ -44,17 +56,17 @@ export default function ParticlesBackground() {
           color: "#ffffff",
           distance: 150,
           enable: true,
-          opacity: 0.5,
+          opacity: 0.4,
           width: 1,
         },
         move: {
           direction: MoveDirection.none,
-          enable: true,
+          enable: !reduceMotion,
           outModes: { default: OutMode.out },
-          speed: 1.5,
+          speed: reduceMotion ? 0 : 1.2,
         },
         number: {
-          value: 60,
+          value: isMobile ? 30 : 60,
           density: { enable: true },
         },
         opacity: { value: 0.5 },
@@ -63,7 +75,7 @@ export default function ParticlesBackground() {
       },
       detectRetina: true,
     }),
-    []
+    [reduceMotion, isMobile]
   );
 
   if (!init) return null;
@@ -71,9 +83,8 @@ export default function ParticlesBackground() {
   return (
     <Particles
       id="tsparticles"
-      particlesLoaded={particlesLoaded}
       options={options}
-      className="absolute inset-0 -z-10"
+      className="fixed inset-0 -z-10"
     />
   );
 }

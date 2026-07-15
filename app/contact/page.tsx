@@ -1,13 +1,15 @@
 import { Navbar } from "@/components/ui/navbar";
 import FeedbackForm from "@/components/feedbackForm";
-import ParticlesBackground from "@/components/particlesBackground";
+
+export const metadata = {
+  title: "Contact",
+  description:
+    "Get in touch with Shubhankar Kaushik — software engineer focused on AI agents and automation.",
+};
 
 const ContactPage = () => {
   return (
     <div className="relative h-screen w-screen bg-transparent">
-      {/* Particles background */}
-      <ParticlesBackground />
-
       {/* Foreground content */}
       <div className="relative z-10 flex flex-col h-full">
         {/* Centered Navbar */}

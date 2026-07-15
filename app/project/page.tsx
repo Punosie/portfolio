@@ -12,8 +12,6 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
-import ParticlesBackground from "@/components/particlesBackground";
-
 import { FaReact, FaNodeJs, FaPython } from "react-icons/fa";
 import {
   SiMongodb,
@@ -124,7 +122,6 @@ export default function ProjectsPage() {
 
   return (
     <div className="relative animate-fade animate-ease-in min-h-screen text-neutral-100 font-[family-name:var(--font-geist-sans)]">
-      <ParticlesBackground />
       <div className="fixed bottom-6 sm:top-6 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none">
         <div className="pointer-events-auto">
           <Navbar />

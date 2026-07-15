@@ -27,6 +27,7 @@ const formSchema = z.object({
 export default function FeedbackForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
 
   const form = useForm({
     resolver: zodResolver(formSchema),
@@ -40,6 +41,7 @@ export default function FeedbackForm() {
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       setLoading(true);
+      setError(false);
       await emailjs.send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
@@ -54,6 +56,7 @@ export default function FeedbackForm() {
       form.reset();
     } catch (err) {
       console.error("EmailJS Error:", err);
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -62,7 +65,7 @@ export default function FeedbackForm() {
   return (
     <div className="flex animate-fade animate-ease-in items-center justify-center px-4 py-20 sm:px-8 w-5xl">
       <div className="w-full max-w-xl bg-transparent backdrop-blur-xs p-8 rounded-xl border border-neutral-700 text-neutral-200 shadow-md">
-        <h2 className="text-2xl font-bold mb-6 text-center">Send Feedback</h2>
+        <h2 className="text-2xl font-bold mb-6 text-center">Get in touch</h2>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
             <FormField
@@ -130,13 +133,19 @@ export default function FeedbackForm() {
                   Sending...
                 </>
               ) : (
-                "Send Feedback"
+                "Send Message"
               )}
             </Button>
 
             {submitted && !loading && (
               <p className="text-green-400 text-sm text-center mt-3 animate-fade-in">
-                ✅ Your feedback has been sent!
+                ✅ Your message has been sent!
+              </p>
+            )}
+
+            {error && !loading && (
+              <p className="text-red-400 text-sm text-center mt-3 animate-fade-in">
+                ⚠️ Something went wrong. Please try again or email me directly.
               </p>
             )}
           </form>
