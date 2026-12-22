@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const KEY = "visit-counted";
 
-/** Always-visible badge. Counts one visit per browser session. */
+/** Counts one visit per browser session. Sits in the header, so it never covers anything. */
 export default function VisitCounter() {
   const [visits, setVisits] = useState<number | null>(null);
 
@@ -20,11 +20,8 @@ export default function VisitCounter() {
   }, []);
 
   return (
-    <p className="fixed bottom-4 left-4 z-40 rounded-full border border-white/20 bg-black/85 px-4 py-2 text-sm tabular-nums text-neutral-300 backdrop-blur-sm">
-      Visits:{" "}
-      <span className="font-semibold text-white">
-        {visits === null ? "–" : visits.toLocaleString("en-IN")}
-      </span>
+    <p className="border-2 border-white/70 px-2.5 py-0.5 text-sm font-semibold tabular-nums text-white">
+      Visits: {visits === null ? "–" : visits.toLocaleString("en-IN")}
     </p>
   );
 }

@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import Experience from "@/components/experience";
 import GithubStats from "@/components/githubStats";
 import NextPage from "@/components/nextPage";
-import { Shard } from "@/components/play/shard";
 import { pageMetadata, site } from "@/lib/site";
 
 export const metadata = pageMetadata(
@@ -31,29 +30,24 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 export default function AboutPage() {
   return (
     <>
-    <section className="bright bg-sky">
-    <div className="shell py-16 sm:py-24">
-      <h1 className="title">About me</h1>
-      <p className="lead">
-        I&apos;m Shubhankar. I like taking a messy, manual process and turning it
-        into something that quietly runs itself. I work across the whole
-        problem, from the first conversation about what&apos;s needed to the
-        product people use.
-      </p>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed">
-        When I&apos;m not coding, I&apos;m probably gaming or exploring 3D
-        modelling.
-      </p>
-      <a
-        href={site.resume}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="button mt-8"
-      >
-        Read my résumé
-      </a>
-
-    </div>
+    <section className="cel-sky cel bright">
+      <div className="shell grid items-center gap-x-14 gap-y-8 py-12 sm:py-16 lg:grid-cols-12">
+        <h1 className="title-card text-[clamp(3rem,14vw,4.5rem)] sm:text-8xl lg:col-span-6">About me</h1>
+        <div className="lg:col-span-6">
+          <p className="text-lg font-medium leading-relaxed sm:text-xl sm:leading-relaxed">
+            I&apos;m Shubhankar. I like taking a messy, manual process and
+            turning it into something that quietly runs itself, from the first
+            conversation about what&apos;s needed to the product people use.
+          </p>
+          <p className="mt-3 text-lg leading-relaxed">
+            When I&apos;m not coding, I&apos;m probably watching anime, gaming
+            or exploring 3D modelling.
+          </p>
+          <a href={site.resume} target="_blank" rel="noopener noreferrer" className="ink-button mt-5 bg-black text-white">
+            Read my résumé
+          </a>
+        </div>
+      </div>
     </section>
 
     <Experience />
@@ -83,14 +77,13 @@ export default function AboutPage() {
           coordinating 50+ volunteers, including for a 500+ attendee
           orientation.
         </p>
-        <Shard id="about" className="ml-auto" />
       </Section>
 
       <Section title="On GitHub">
         <GithubStats />
       </Section>
     </div>
-    <NextPage href="/contact" colour="bg-sun" text="Got something messy?" title="Say hello" />
+    <NextPage href="/contact" colour="cel-sun" text="Got something messy?" title="Say hello" />
     </>
   );
 }

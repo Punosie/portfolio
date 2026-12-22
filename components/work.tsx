@@ -1,78 +1,61 @@
-"use client";
-
-import { useState, type ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { featured } from "@/lib/projects";
-import { AnovaDemo, OrderDemo } from "@/components/play/projectDemos";
 
-const demos: Record<string, { colour: string; hint: string; demo: ReactNode }> = {
-  "SK Stat": {
-    colour: "bg-lime",
-    hint: "Move the sliders. Is one variety really better, or was it luck?",
-    demo: <AnovaDemo />,
-  },
-  Kneadly: {
-    colour: "bg-sun",
-    hint: "Order for three branches at once, then place the order.",
-    demo: <OrderDemo />,
-  },
-};
+type Project = (typeof featured)[number];
+const colours: Record<string, string> = { "SK Stat": "cel-lime", Kneadly: "cel-sun" };
 
-export function FeaturedWork({ start = "play" }: { start?: "play" | "real" }) {
+function Shot({ p, priority, sizes }: { p: Project; priority?: boolean; sizes: string }) {
   return (
-    <div>
-      {featured.map((p, i) => (
-        <Project key={p.title} p={p} start={start} flip={i % 2 === 1} priority={start === "real" && i === 0} />
-      ))}
+    <div className="shot">
+      <Image src={p.image} alt={p.alt} width={1920} height={1200} priority={priority} sizes={sizes} className="h-auto w-full" />
     </div>
   );
 }
 
-function Project({
-  p, start, priority, flip,
-}: {
-  p: (typeof featured)[number]; start: "play" | "real"; priority: boolean; flip: boolean;
-}) {
-  const [view, setView] = useState(start);
-  const { colour, hint, demo } = demos[p.title];
-  const [main, ...rest] = p.links;
-
+/** One screen on the homepage. Each half leads to the full project. */
+export function WorkPreview() {
   return (
-    <article className={`${colour} bright`}>
-    <div className="shell grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16">
-      <div className={`lg:col-span-5 lg:self-center ${flip ? "" : "lg:order-2"}`}>
-        <h2 className="text-6xl font-extrabold leading-[0.95] tracking-[-0.055em] sm:text-8xl">{p.title}</h2>
-        <p className="mt-3 text-2xl font-semibold leading-snug">{p.tagline}</p>
-        <p className="mt-4 max-w-prose text-lg leading-relaxed">{p.description}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a href={main.href} target="_blank" rel="noopener noreferrer" className="button">{main.label}</a>
-          {rest.map((l) => (
-            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`${l.label}, ${p.title}`} className="link py-1.5">{l.label}</a>
-          ))}
-        </div>
-      </div>
-      <div className="min-w-0 lg:col-span-7">
-        <div className="sm:h-[30rem]">
-          {view === "play" ? (
-            demo
-          ) : (
-            <div className="flex h-full items-center">
-              <Image src={p.image} alt={p.alt} width={1920} height={1200} priority={priority} sizes="(min-width: 1152px) 760px, 100vw" className="h-auto w-full rounded-xl border-4 border-black" />
-            </div>
-          )}
-        </div>
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <div role="group" aria-label={`${p.title} preview`} className="flex rounded-full border-2 border-black p-1">
-            {(["play", "real"] as const).map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className="cursor-pointer rounded-full px-4 py-1.5 text-sm font-semibold transition-colors aria-pressed:bg-black aria-pressed:text-white">
-                {v === "play" ? "Try the idea" : "See the app"}
-              </button>
-            ))}
-          </div>
-          {view === "play" && <p className="font-medium">{hint}</p>}
-        </div>
-      </div>
-    </div>
-    </article>
+    <section aria-label="Featured projects" className="grid gap-2.5 bg-black py-2.5 lg:grid-cols-2 lg:gap-0">
+      {featured.map((p, i) => (
+        <Link
+          key={p.id}
+          href={`/project#${p.id}`}
+          className={`${colours[p.title]} cel bright group flex flex-col justify-center gap-8 py-12 sm:py-16 lg:min-h-[min(calc(100svh-5.25rem),46rem)] ${i ? "cut-r gutter-r gutter-l lg:!pl-20" : "cut-l gutter-l gutter-r lg:!pr-20"}`}
+        >
+          <Shot p={p} sizes="(min-width: 1024px) 560px, 100vw" />
+          <span>
+            <span className="title-card block text-5xl sm:text-6xl">{p.title}</span>
+            <span className="mt-5 block text-xl font-bold leading-snug sm:text-2xl">{p.tagline}</span>
+            <span className="mt-3 inline-block border-b-[3px] border-black pb-0.5 text-lg font-bold group-hover:pb-1.5">See the project</span>
+          </span>
+        </Link>
+      ))}
+    </section>
   );
+}
+
+export function FeaturedWork() {
+  return featured.map((p, i) => {
+    const [main, ...rest] = p.links;
+    return (
+      <article key={p.id} id={p.id} className={`${colours[p.title]} cel bright scroll-mt-12 border-t-[10px] border-black sm:scroll-mt-16`}>
+        <div className="shell grid gap-10 py-14 sm:py-24 lg:min-h-[min(calc(100svh-4rem),50rem)] lg:grid-cols-12 lg:items-center lg:gap-14">
+          <div className={`lg:col-span-5 ${i % 2 ? "" : "lg:order-2"}`}>
+            <h2 className="title-card text-5xl sm:text-7xl">{p.title}</h2>
+            <p className="mt-6 text-2xl font-bold leading-snug">{p.tagline}</p>
+            <p className="mt-4 max-w-prose text-lg leading-relaxed">{p.description}</p>
+            <p className="mt-3 font-bold">{p.stack}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={main.href} target="_blank" rel="noopener noreferrer" className="ink-button bg-black text-white">{main.label}</a>
+              {rest.map((l) => (
+                <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`${l.label}, ${p.title}`} className="link py-2.5 font-bold">{l.label}</a>
+              ))}
+            </div>
+          </div>
+          <div className="min-w-0 lg:col-span-7"><Shot p={p} priority={i === 0} sizes="(min-width: 1024px) 700px, 100vw" /></div>
+        </div>
+      </article>
+    );
+  });
 }

@@ -2,6 +2,7 @@ export type Link = { label: string; href: string };
 
 export const featured = [
   {
+    id: "sk-stat",
     title: "SK Stat",
     tagline: "From raw field data to thesis-ready tables.",
     description:
@@ -15,6 +16,7 @@ export const featured = [
     ],
   },
   {
+    id: "kneadly",
     title: "Kneadly",
     tagline: "One order sheet for every bakery branch.",
     description:

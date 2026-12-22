@@ -1,6 +1,5 @@
 import EarlierWork from "@/components/earlierWork";
 import NextPage from "@/components/nextPage";
-import { Shard } from "@/components/play/shard";
 import { FeaturedWork } from "@/components/work";
 import { featured } from "@/lib/projects";
 import { pageMetadata, site } from "@/lib/site";
@@ -36,16 +35,15 @@ export default function ProjectsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="bright bg-coral">
-        <div className="shell py-16 sm:py-24">
-          <h1 className="title">Projects</h1>
-          <p className="lead">
-            Two big ones you can try right here, and six smaller ones worth a
-            look.
+      <section className="cel-coral cel bright">
+        <div className="shell py-10 sm:py-14">
+          <h1 className="title-card text-[clamp(3rem,14vw,4.5rem)] sm:text-8xl">Projects</h1>
+          <p className="mt-6 text-xl font-semibold sm:mt-8 leading-snug sm:text-2xl">
+            Two big ones, and six smaller ones worth a look.
           </p>
         </div>
       </section>
-      <FeaturedWork start="real" />
+      <FeaturedWork />
       <section>
         <div className="shell flex items-center justify-between gap-6 py-14 sm:py-20">
           <div>
@@ -54,16 +52,15 @@ export default function ProjectsPage() {
               href="https://github.com/Punosie?tab=repositories"
               target="_blank"
               rel="noopener noreferrer"
-              className="link mt-2 inline-block py-2"
+              className="link mt-1.5 inline-block py-2.5"
             >
               Everything else is on GitHub
             </a>
           </div>
-          <Shard id="projects" />
         </div>
         <EarlierWork />
       </section>
-    <NextPage href="/about" colour="bg-sky" text="The person behind them" title="About me" />
+    <NextPage href="/about" colour="cel-sky" text="The person behind them" title="About me" />
     </>
   );
 }

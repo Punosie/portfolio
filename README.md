@@ -9,15 +9,16 @@ engineer building AI agents, MCP servers and full-stack products.
 
 - [Next.js 16](https://nextjs.org) (App Router) + React 19 + TypeScript
 - [Tailwind CSS v4](https://tailwindcss.com)
-- Hand-written interactions in `components/play` and `components/experience.tsx`: throwable blocks with a tidy-up arm, project demos, a hidden triangle per page. No animation library
+- [matter-js](https://brm.io/matter-js/) physics for the homepage blocks (`components/play/blocks.tsx`). `lib/pickBlock.ts` decides what the arm fetches next (`npm test`)
+- Original cel-shaded artwork in `components/anime`
 - [Upstash Redis](https://upstash.com) for the visit counter
 - [EmailJS](https://www.emailjs.com) for the contact form
 - Radix UI primitives for the form
 
 ## Pages
 
-- `/`: throwable blocks and two playable projects
-- `/about`: interactive experience, skills, education and GitHub activity
+- `/`: a mecha arm that tidies a pile of blocks, and two project previews
+- `/about`: illustrated experience, skills, education and GitHub activity
 - `/project`: featured and earlier projects (edit `lib/projects.ts`)
 - `/contact`: EmailJS-backed contact form
 
@@ -63,6 +64,7 @@ GITHUB_TOKEN=...
 | `npm run build` | Production build           |
 | `npm run start` | Serve the production build |
 | `npm run lint`  | Run ESLint                 |
+| `npm test`      | Test the arm's block picking |
 
 ## Deploy
 

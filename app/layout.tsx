@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Dela_Gothic_One, Geist } from "next/font/google";
 import "./globals.css";
+import Wipe from "@/components/anime/wipe";
 import SiteHeader from "@/components/siteHeader";
 import SiteFooter from "@/components/siteFooter";
-import VisitCounter from "@/components/visitCounter";
-import { ShardTracker } from "@/components/play/shard";
 import { site, socials } from "@/lib/site";
 
+const dela = Dela_Gothic_One({ variable: "--font-dela", weight: "400", subsets: ["latin"] });
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -76,7 +76,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${geist.variable} flex min-h-screen flex-col font-sans antialiased`}
+        className={`${geist.variable} ${dela.variable} flex min-h-screen flex-col font-sans antialiased`}
       >
         <script
           type="application/ld+json"
@@ -89,12 +89,11 @@ export default function RootLayout({
           Skip to content
         </a>
         <SiteHeader />
+        <Wipe />
         <main id="main" className="flex-1">
           {children}
         </main>
         <SiteFooter />
-        <VisitCounter />
-        <ShardTracker />
       </body>
     </html>
   );
