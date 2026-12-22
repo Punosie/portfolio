@@ -2,8 +2,8 @@ import { site, socials } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
-    <footer className="mt-32 border-t border-white/10">
-      <div className="shell pb-24 pt-10 text-sm text-neutral-400">
+    <footer className="bg-black">
+      <div className="shell pb-24 pt-10 text-neutral-300">
         <ul className="flex flex-wrap gap-x-6 gap-y-3">
           {socials.map((s) => (
             <li key={s.label}>

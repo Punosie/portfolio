@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
-import Constellation from "@/components/constellation";
 import SiteHeader from "@/components/siteHeader";
 import SiteFooter from "@/components/siteFooter";
 import VisitCounter from "@/components/visitCounter";
+import { ShardTracker } from "@/components/play/shard";
 import { site, socials } from "@/lib/site";
 
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -88,13 +88,13 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Constellation />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}
         </main>
         <SiteFooter />
         <VisitCounter />
+        <ShardTracker />
       </body>
     </html>
   );

@@ -1,4 +1,7 @@
-import { EarlierWork, FeaturedWork } from "@/components/work";
+import EarlierWork from "@/components/earlierWork";
+import NextPage from "@/components/nextPage";
+import { Shard } from "@/components/play/shard";
+import { FeaturedWork } from "@/components/work";
 import { featured } from "@/lib/projects";
 import { pageMetadata, site } from "@/lib/site";
 
@@ -28,32 +31,39 @@ const jsonLd = {
 
 export default function ProjectsPage() {
   return (
-    <div className="shell pt-16 sm:pt-24">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <h1 className="title">Projects</h1>
-      <p className="lead">
-        Things I&apos;ve built, from field-trial statistics to bakery orders.
-      </p>
-      <section aria-label="Featured projects" className="mt-16">
-        <FeaturedWork priority />
+      <section className="bright bg-coral">
+        <div className="shell py-16 sm:py-24">
+          <h1 className="title">Projects</h1>
+          <p className="lead">
+            Two big ones you can try right here, and six smaller ones worth a
+            look.
+          </p>
+        </div>
       </section>
-      <section className="mt-28 sm:mt-36">
-        <h2 className="heading mb-10">Earlier projects</h2>
+      <FeaturedWork start="real" />
+      <section>
+        <div className="shell flex items-center justify-between gap-6 py-14 sm:py-20">
+          <div>
+            <h2 className="heading">Six smaller ones</h2>
+            <a
+              href="https://github.com/Punosie?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link mt-2 inline-block py-2"
+            >
+              Everything else is on GitHub
+            </a>
+          </div>
+          <Shard id="projects" />
+        </div>
         <EarlierWork />
-        <p className="mt-10">
-          <a
-            href="https://github.com/Punosie?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link py-2"
-          >
-            Everything else is on GitHub
-          </a>
-        </p>
       </section>
-    </div>
+    <NextPage href="/about" colour="bg-sky" text="The person behind them" title="About me" />
+    </>
   );
 }

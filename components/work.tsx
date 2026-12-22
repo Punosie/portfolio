@@ -1,95 +1,78 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
-import { earlier, featured, type Link } from "@/lib/projects";
+import { featured } from "@/lib/projects";
+import { AnovaDemo, OrderDemo } from "@/components/play/projectDemos";
 
-function Links({ title, links }: { title: string; links: Link[] }) {
-  return (
-    <ul className="flex flex-wrap gap-x-6 gap-y-1">
-      {links.map((link) => (
-        <li key={link.href}>
-          <a
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${link.label}, ${title}`}
-            className="link inline-block py-1.5"
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
+const demos: Record<string, { colour: string; hint: string; demo: ReactNode }> = {
+  "SK Stat": {
+    colour: "bg-lime",
+    hint: "Move the sliders. Is one variety really better, or was it luck?",
+    demo: <AnovaDemo />,
+  },
+  Kneadly: {
+    colour: "bg-sun",
+    hint: "Order for three branches at once, then place the order.",
+    demo: <OrderDemo />,
+  },
+};
 
-export function FeaturedWork({ priority = false }: { priority?: boolean }) {
+export function FeaturedWork({ start = "play" }: { start?: "play" | "real" }) {
   return (
-    <div className="space-y-24 sm:space-y-32">
+    <div>
       {featured.map((p, i) => (
-        <article
-          key={p.title}
-          className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12"
-        >
-          <a
-            href={p.links[0].href}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabIndex={-1}
-            aria-hidden="true"
-            className="group overflow-hidden rounded-lg border border-white/15 transition-colors hover:border-white/40 lg:col-span-8"
-          >
-            <Image
-              src={p.image}
-              alt={p.alt}
-              width={1920}
-              height={1200}
-              priority={priority && i === 0}
-              sizes="(min-width: 1152px) 740px, 100vw"
-              className="h-auto w-full"
-            />
-          </a>
-          <div className="lg:col-span-4">
-            <h3 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              {p.title}
-            </h3>
-            <p className="mt-3 text-xl leading-snug text-neutral-200">
-              {p.tagline}
-            </p>
-            <p className="mt-4 leading-relaxed text-neutral-400">
-              {p.description}
-            </p>
-            <p className="mt-4 text-sm text-neutral-400">{p.stack}</p>
-            <div className="mt-5">
-              <Links title={p.title} links={p.links} />
-            </div>
-          </div>
-        </article>
+        <Project key={p.title} p={p} start={start} flip={i % 2 === 1} priority={start === "real" && i === 0} />
       ))}
     </div>
   );
 }
 
-export function EarlierWork() {
+function Project({
+  p, start, priority, flip,
+}: {
+  p: (typeof featured)[number]; start: "play" | "real"; priority: boolean; flip: boolean;
+}) {
+  const [view, setView] = useState(start);
+  const { colour, hint, demo } = demos[p.title];
+  const [main, ...rest] = p.links;
+
   return (
-    <ul className="border-b border-white/10">
-      {earlier.map((p) => (
-        <li
-          key={p.title}
-          className="grid gap-x-12 gap-y-2 border-t border-white/10 py-7 lg:grid-cols-12"
-        >
-          <h3 className="text-xl font-semibold text-white lg:col-span-3">
-            {p.title}
-          </h3>
-          <div className="lg:col-span-6">
-            <p className="max-w-prose leading-relaxed text-neutral-300">
-              {p.description}
-            </p>
-            <p className="mt-1.5 text-sm text-neutral-400">{p.stack}</p>
+    <article className={`${colour} bright`}>
+    <div className="shell grid gap-10 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16">
+      <div className={`lg:col-span-5 lg:self-center ${flip ? "" : "lg:order-2"}`}>
+        <h2 className="text-6xl font-extrabold leading-[0.95] tracking-[-0.055em] sm:text-8xl">{p.title}</h2>
+        <p className="mt-3 text-2xl font-semibold leading-snug">{p.tagline}</p>
+        <p className="mt-4 max-w-prose text-lg leading-relaxed">{p.description}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={main.href} target="_blank" rel="noopener noreferrer" className="button">{main.label}</a>
+          {rest.map((l) => (
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`${l.label}, ${p.title}`} className="link py-1.5">{l.label}</a>
+          ))}
+        </div>
+      </div>
+      <div className="min-w-0 lg:col-span-7">
+        <div className="sm:h-[30rem]">
+          {view === "play" ? (
+            demo
+          ) : (
+            <div className="flex h-full items-center">
+              <Image src={p.image} alt={p.alt} width={1920} height={1200} priority={priority} sizes="(min-width: 1152px) 760px, 100vw" className="h-auto w-full rounded-xl border-4 border-black" />
+            </div>
+          )}
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div role="group" aria-label={`${p.title} preview`} className="flex rounded-full border-2 border-black p-1">
+            {(["play", "real"] as const).map((v) => (
+              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)} className="cursor-pointer rounded-full px-4 py-1.5 text-sm font-semibold transition-colors aria-pressed:bg-black aria-pressed:text-white">
+                {v === "play" ? "Try the idea" : "See the app"}
+              </button>
+            ))}
           </div>
-          <div className="lg:col-span-3 lg:justify-self-end">
-            <Links title={p.title} links={p.links} />
-          </div>
-        </li>
-      ))}
-    </ul>
+          {view === "play" && <p className="font-medium">{hint}</p>}
+        </div>
+      </div>
+    </div>
+    </article>
   );
 }

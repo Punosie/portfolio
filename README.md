@@ -9,15 +9,15 @@ engineer building AI agents, MCP servers and full-stack products.
 
 - [Next.js 16](https://nextjs.org) (App Router) + React 19 + TypeScript
 - [Tailwind CSS v4](https://tailwindcss.com)
-- Canvas constellation background (`components/constellation.tsx`), no library
+- Hand-written interactions in `components/play` and `components/experience.tsx`: throwable blocks with a tidy-up arm, project demos, a hidden triangle per page. No animation library
 - [Upstash Redis](https://upstash.com) for the visit counter
 - [EmailJS](https://www.emailjs.com) for the contact form
 - Radix UI primitives for the form
 
 ## Pages
 
-- `/`: intro, selected work and current role
-- `/about`: experience, skills, education and GitHub activity
+- `/`: throwable blocks and two playable projects
+- `/about`: interactive experience, skills, education and GitHub activity
 - `/project`: featured and earlier projects (edit `lib/projects.ts`)
 - `/contact`: EmailJS-backed contact form
 

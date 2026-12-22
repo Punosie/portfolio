@@ -18,7 +18,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { site } from "@/lib/site";
 
 const inputClass =
-  "h-auto border-white/20 bg-black px-4 py-3 text-base text-white md:text-base";
+  "h-auto border-2 border-black bg-white dark:bg-white px-4 py-3 text-base text-black md:text-base";
 
 const formSchema = z.object({
   name: z.string().trim().min(2, "Enter your name"),
@@ -131,12 +131,12 @@ export default function FeedbackForm() {
 
             <div aria-live="polite">
               {submitted && (
-                <p className="text-emerald-300">
+                <p className="font-semibold">
                   Message sent. I&apos;ll reply to the email you gave.
                 </p>
               )}
               {error && (
-                <p className="text-red-300">
+                <p className="font-semibold text-destructive">
                   The message didn&apos;t send. Try again, or email{" "}
                   <a href={`mailto:${site.email}`} className="link break-all">
                     {site.email}
