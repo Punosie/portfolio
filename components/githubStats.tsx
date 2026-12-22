@@ -41,7 +41,7 @@ export default async function GithubStats() {
         {/* The chart is drawn for white pages: invert it, then restore its purple. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="https://ghchart.rshah.org/8b5cf6/Punosie"
+          src="/api/contributions"
           alt="My GitHub contributions over the past year"
           width={663}
           height={104}

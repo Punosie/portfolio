@@ -13,7 +13,6 @@ engineer building AI agents, MCP servers and full-stack products.
 - Original cel-shaded artwork in `components/anime`
 - [Upstash Redis](https://upstash.com) for the visit counter
 - [EmailJS](https://www.emailjs.com) for the contact form
-- Radix UI primitives for the form
 
 ## Pages
 
@@ -21,6 +20,15 @@ engineer building AI agents, MCP servers and full-stack products.
 - `/about`: illustrated experience, skills, education and GitHub activity
 - `/project`: featured and earlier projects (edit `lib/projects.ts`)
 - `/contact`: EmailJS-backed contact form
+
+## Speed
+
+- Screenshots are served in ready-made sizes. After changing one in `public/projects`, run
+  `npm run images` (sizes match `deviceSizes` in `next.config.ts`).
+- CSS is built into each page (`inlineCss`), and only the Latin part of the heading font is
+  used (`app/fonts`).
+- matter-js loads after the page, and EmailJS only when someone sends a message.
+- `/api/contributions` keeps a daily copy of the GitHub chart.
 
 ## SEO
 
@@ -65,6 +73,7 @@ GITHUB_TOKEN=...
 | `npm run start` | Serve the production build |
 | `npm run lint`  | Run ESLint                 |
 | `npm test`      | Test the arm's block picking |
+| `npm run images` | Make the screenshot sizes |
 
 ## Deploy
 

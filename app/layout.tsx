@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Dela_Gothic_One, Geist } from "next/font/google";
+import { Geist } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Wipe from "@/components/anime/wipe";
 import SiteHeader from "@/components/siteHeader";
 import SiteFooter from "@/components/siteFooter";
 import { site, socials } from "@/lib/site";
 
-const dela = Dela_Gothic_One({ variable: "--font-dela", weight: "400", subsets: ["latin"] });
+const dela = localFont({ src: "./fonts/DelaGothicOne-latin.woff2", variable: "--font-dela", weight: "400" });
 const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {

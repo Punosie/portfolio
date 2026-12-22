@@ -1,20 +1,6 @@
 "use client";
 
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
-import emailjs from "@emailjs/browser";
-import { useState } from "react";
-import {
-  Form,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormControl,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { useRef, useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
 
 const starters = [
@@ -23,52 +9,65 @@ const starters = [
   ["A messy process", "Hi Shubhankar, we have a process that needs fixing: "],
 ];
 
-const inputClass =
-  "h-auto rounded-none border-0 border-b-[3px] border-black bg-[#f3f1fb] dark:bg-[#f3f1fb] px-4 py-3 text-base text-black md:text-base";
+const fields = [
+  { name: "name", label: "Name", type: "text", autoComplete: "name", error: "Enter your name", ok: (v: string) => v.length >= 2 },
+  { name: "email", label: "Email", type: "email", autoComplete: "email", error: "Enter an email address I can reply to", ok: (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) },
+  { name: "message", label: "Message", error: "Write a short message", ok: (v: string) => v.length >= 5 },
+] as const;
 
-const formSchema = z.object({
-  name: z.string().trim().min(2, "Enter your name"),
-  email: z.email("Enter an email address I can reply to"),
-  message: z.string().trim().min(5, "Write a short message"),
-});
+const inputClass =
+  "w-full rounded-none border-b-[3px] border-black bg-[#f3f1fb] px-4 py-3 text-base text-black outline-none transition-[box-shadow] focus-visible:ring-[3px] focus-visible:ring-black/50 aria-invalid:border-destructive aria-invalid:ring-destructive/40";
+
+const read = (form: HTMLFormElement, name: string) => String(new FormData(form).get(name) ?? "").trim();
+const wrongIn = (form: HTMLFormElement) => fields.filter((f) => !f.ok(read(form, f.name))).map((f) => f.name as string);
 
 export default function FeedbackForm() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
+  const [tried, setTried] = useState(false);
+  const [wrong, setWrong] = useState<string[]>([]);
+  const message = useRef<HTMLTextAreaElement>(null);
 
-  const form = useForm({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      message: "",
-    },
-  });
-
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (loading) return;
+    const form = e.currentTarget;
+    const bad = wrongIn(form);
+    setTried(true);
+    setWrong(bad);
+    if (bad.length) {
+      (form.elements.namedItem(bad[0]) as HTMLElement).focus();
+      return;
+    }
     try {
       setLoading(true);
       setError(false);
-      setSubmitted(false);
+      // Loaded only now, so it never slows the page down.
+      const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
-        {
-          user_name: values.name,
-          user_email: values.email,
-          message: values.message,
-        },
+        { user_name: read(form, "name"), user_email: read(form, "email"), message: read(form, "message") },
         process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
       );
       setSubmitted(true);
-      form.reset();
+      setTried(false);
     } catch (err) {
       console.error("EmailJS Error:", err);
       setError(true);
     } finally {
       setLoading(false);
     }
+  };
+
+  const start = (text: string) => {
+    const box = message.current;
+    if (!box) return;
+    box.value = text;
+    box.focus();
+    box.setSelectionRange(text.length, text.length);
+    if (tried && box.form) setWrong(wrongIn(box.form));
   };
 
   if (submitted)
@@ -92,97 +91,63 @@ export default function FeedbackForm() {
     );
 
   return (
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="letter w-full space-y-5" noValidate>
-            <div className="flex items-start justify-between gap-4">
-              <h2 className="dela text-2xl sm:text-3xl">Write to me</h2>
-              <svg viewBox="0 0 64 76" className="-mt-1 w-14 shrink-0 rotate-6" aria-hidden="true">
-                <path d="M2 2H62V74H2Z" fill="#fff" stroke="#000" strokeWidth="4" strokeDasharray="5 3" />
-                <path d="M9 9H55V67H9Z" fill="#6cc8ff" stroke="#000" strokeWidth="3" />
-                <circle cx="32" cy="32" r="13" fill="#f0442e" stroke="#000" strokeWidth="3" />
-                <path d="M9 67V56L25 40L36 51L43 45L55 57V67Z" fill="#fff" stroke="#000" strokeWidth="3" strokeLinejoin="round" />
-              </svg>
-            </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Start the message with">
-              {starters.map(([label, text]) => (
-                <button key={label} type="button" onClick={() => { form.setValue("message", text); form.setFocus("message"); }} className="min-h-11 cursor-pointer border-2 border-black px-3 text-sm font-bold transition-colors hover:bg-sun">
-                  {label}
-                </button>
-              ))}
-            </div>
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Name</FormLabel>
-                  <FormControl>
-                    <Input
-                      {...field}
-                      autoComplete="name"
-                      className={inputClass}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input
-                      {...field}
-                      type="email"
-                      autoComplete="email"
-                      className={inputClass}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="message"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Message</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      rows={6}
-                      {...field}
-                      className={`${inputClass} min-h-36`}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+    <form onSubmit={onSubmit} onChange={(e) => tried && setWrong(wrongIn(e.currentTarget))} className="letter w-full space-y-5" noValidate>
+      <div className="flex items-start justify-between gap-4">
+        <h2 className="dela text-2xl sm:text-3xl">Write to me</h2>
+        <svg viewBox="0 0 64 76" className="-mt-1 w-14 shrink-0 rotate-6" aria-hidden="true">
+          <path d="M2 2H62V74H2Z" fill="#fff" stroke="#000" strokeWidth="4" strokeDasharray="5 3" />
+          <path d="M9 9H55V67H9Z" fill="#6cc8ff" stroke="#000" strokeWidth="3" />
+          <circle cx="32" cy="32" r="13" fill="#f0442e" stroke="#000" strokeWidth="3" />
+          <path d="M9 67V56L25 40L36 51L43 45L55 57V67Z" fill="#fff" stroke="#000" strokeWidth="3" strokeLinejoin="round" />
+        </svg>
+      </div>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Start the message with">
+        {starters.map(([label, text]) => (
+          <button key={label} type="button" onClick={() => start(text)} className="min-h-11 cursor-pointer border-2 border-black px-3 text-sm font-bold transition-colors hover:bg-sun">
+            {label}
+          </button>
+        ))}
+      </div>
+      {fields.map((f) => {
+        const bad = wrong.includes(f.name);
+        const shared = {
+          id: `contact-${f.name}`,
+          name: f.name,
+          "aria-invalid": bad,
+          "aria-describedby": bad ? `contact-${f.name}-error` : undefined,
+        };
+        return (
+          <div key={f.name} className="grid gap-2">
+            <label htmlFor={shared.id} className={`text-sm font-medium leading-none ${bad ? "text-destructive" : ""}`}>{f.label}</label>
+            {f.name === "message" ? (
+              <textarea {...shared} ref={message} rows={6} className={`${inputClass} field-sizing-content min-h-36`} />
+            ) : (
+              <input {...shared} type={f.type} autoComplete={f.autoComplete} className={inputClass} />
+            )}
+            {bad && <p id={`contact-${f.name}-error`} className="text-sm text-destructive">{f.error}</p>}
+          </div>
+        );
+      })}
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="ink-button bg-black text-white disabled:cursor-default disabled:opacity-60"
-            >
-              {loading ? "Sending message" : "Send message"}
-            </button>
+      <button
+        type="submit"
+        disabled={loading}
+        className="ink-button bg-black text-white disabled:cursor-default disabled:opacity-60"
+      >
+        {loading ? "Sending message" : "Send message"}
+      </button>
 
-            <div aria-live="polite">
-              {error && (
-                <p className="font-semibold text-destructive">
-                  The message didn&apos;t send. Try again, or email{" "}
-                  <a href={`mailto:${site.email}`} className="link break-all">
-                    {site.email}
-                  </a>
-                  .
-                </p>
-              )}
-            </div>
-          </form>
-        </Form>
+      <div aria-live="polite">
+        {error && (
+          <p className="font-semibold text-destructive">
+            The message didn&apos;t send. Try again, or email{" "}
+            <a href={`mailto:${site.email}`} className="link break-all">
+              {site.email}
+            </a>
+            .
+          </p>
+        )}
+      </div>
+    </form>
   );
 }
