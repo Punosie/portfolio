@@ -4,15 +4,16 @@ import Reveal from "@/components/reveal";
 
 const experiences = [
   {
-    title: "SDE",
+    title: "Software Development Engineer",
     company: "Bullit Fintech",
     location: "Bengaluru",
     duration: "Aug 2025 – Present",
     description: [
-      "Built & deployed an MCP server exposing internal APIs and data services to AI agents for structured tool access.",
-      "Engineered an AI agent-orchestration pipeline backed by a knowledge graph for contextual codebase intelligence.",
-      "Designed & deployed 5+ n8n automation workflows and a unified data layer across three repositories.",
-      "Shipped full-stack loan-management features used by 30+ connectors, cutting lead-allocation time by 40%.",
+      "Driving product planning and implementation for SaVi, the company's AI assistant, through to working proofs of concept.",
+      "Developing a RAG-based recommender that matches businesses to government schemes, with an MCP server for the scheme engine.",
+      "Building AI agents for business compliance filing, with structured data retrieval, tool integrations and multi-step tasks.",
+      "Managing mobile-app delivery and finalising website and app UI/UX with the design team.",
+      "Automated 5+ recurring workflows across tech, sales and marketing.",
     ],
   },
   {
@@ -21,19 +22,9 @@ const experiences = [
     location: "Noida",
     duration: "May 2024 – Nov 2024",
     description: [
-      "Built computer-vision pipelines with Python, OpenCV & YOLOv8 for precise 6-DOF robot object tracking.",
-      "Automated training workflows with Python scripts, improving iteration speed by 30%.",
-      "Containerized the company's software with Docker, streamlining setup across systems by 50%.",
-    ],
-  },
-  {
-    title: "Full Stack Developer Intern",
-    company: "Wizard Infoways",
-    location: "Noida",
-    duration: "Jun 2023 – Jul 2023",
-    description: [
-      "Built a custom Django API for a React feedback form with seamless data integration.",
-      "Implemented responsive UI updates and smooth data flow between frontend and backend.",
+      "Automated internal model-training workflows, improving iteration speed by 30%.",
+      "Containerised the software stack, cutting setup effort by 50% across Linux and Windows.",
+      "Turned concepts into working implementations on 6-DOF robotic arms.",
     ],
   },
 ];

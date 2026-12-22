@@ -50,6 +50,35 @@ const techIconMap: Record<string, { icon: React.ReactNode; color: string }> = {
   },
 };
 
+const featured = [
+  {
+    title: "SK Stat",
+    image: "/projects/sk-stat-dark.svg",
+    alt: "SK Stat: free statistics for agricultural research, checked against R, statsmodels and SciPy. 48 analyses. Built with Shashank.",
+    description:
+      "A free web app that takes researchers from raw field-trial data to thesis-ready tables. Results are checked against R, statsmodels and SciPy to 4 decimals.",
+    links: [
+      { label: "Live", href: "https://sk-stat.vercel.app" },
+      { label: "Code", href: "https://github.com/Punosie/sk-stat" },
+    ],
+  },
+  {
+    title: "Kneadly",
+    image: "/projects/kneadly-dark.svg",
+    alt: "Kneadly: one order sheet for every branch, with a purchase order and GST invoice for each.",
+    description:
+      "White-label B2B ordering for bakeries. Clients order for all their branches at once, and both sides follow each order from acceptance to dispatch.",
+    links: [
+      { label: "Live", href: "https://wiseknead.vercel.app/login" },
+      { label: "Code", href: "https://github.com/Punosie/kneadly" },
+      {
+        label: "Demo video",
+        href: "https://drive.google.com/file/d/1PNNhWQklmeVfeJxbS0yw6teRHz2OKIaU/view",
+      },
+    ],
+  },
+];
+
 const projects = [
   {
     title: "TradeSim",
@@ -80,7 +109,7 @@ const projects = [
     description:
       "A MERN stack app for financial data visualization using Yahoo Finance data.",
     github: "https://github.com/Punosie/DhanMantri",
-    live: "https://dhanmantri.onrender.com/",
+    live: "https://dhanmantri-app.vercel.app",
     tech: ["React", "MongoDB", "Node.js", "Express", "Python"],
   },
   {
@@ -111,7 +140,7 @@ const projects = [
     title: "Rock Paper Scissor CLI",
     description:
       "A simple player vs computer CLI-based rock paper scissor game using OOP principles.",
-    github: "https://github.com/Punosie/File-Renamer-GUI",
+    github: "https://github.com/Punosie/Rock-Paper-Scissor-CLI",
     live: "",
     tech: ["Python"],
   },
@@ -136,11 +165,55 @@ export default function ProjectsPage() {
             Projects
           </h1>
           <p className="text-neutral-400 text-sm mt-2">
-            Handpicked works showcasing full stack dev & creative engineering.
+            Two I&apos;m proudest of, and the ones that got me here.
           </p>
         </div>
 
-        {/* Projects */}
+        {/* Featured */}
+        <div className="grid gap-8 md:grid-cols-2 max-w-5xl mx-auto mb-20">
+          {featured.map((project) => (
+            <article key={project.title}>
+              <a
+                href={project.links[0].href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block rounded-2xl transition-transform duration-300 hover:scale-[1.02]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  width={820}
+                  height={600}
+                  className="w-full h-auto"
+                />
+              </a>
+              <h2 className="sr-only">{project.title}</h2>
+              <p className="mt-4 text-sm leading-relaxed text-neutral-400">
+                {project.description}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-5 text-sm">
+                {project.links.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title}: ${link.label}`}
+                    className="text-neutral-200 underline underline-offset-4 decoration-neutral-600 transition hover:decoration-neutral-200"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Earlier work */}
+        <h2 className="text-xl font-semibold text-neutral-300 mb-6 max-w-7xl mx-auto">
+          Earlier work
+        </h2>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
           {projects.map((project, idx) => (
             <Dialog
@@ -233,10 +306,6 @@ export default function ProjectsPage() {
             </Dialog>
           ))}
 
-          {/* 🔧 Placeholder */}
-          <div className="border border-dashed border-neutral-700 rounded-xl p-6 flex items-center justify-center text-neutral-500 text-sm italic bg-black/50 backdrop-blur-xs hover:border-neutral-400 hover:text-neutral-300 transition-all">
-            🚧 More projects coming soon...
-          </div>
         </div>
       </div>
     </div>

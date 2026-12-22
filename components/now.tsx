@@ -5,24 +5,24 @@ import Reveal from "@/components/reveal";
 
 const nowItems = [
   {
+    icon: <TbBrain className="text-sky-400" />,
+    title: "SaVi",
+    text: "The company's AI assistant, from product planning to working proofs of concept.",
+  },
+  {
     icon: <TbPlugConnected className="text-emerald-400" />,
-    title: "MCP servers",
-    text: "Exposing internal APIs and data services to AI agents through the Model Context Protocol.",
+    title: "Government scheme recommender",
+    text: "RAG that matches businesses to schemes they qualify for, with an MCP server for AI agents.",
   },
   {
     icon: <FaRobot className="text-indigo-400" />,
-    title: "Agent orchestration",
-    text: "Building autonomous, knowledge-graph-backed pipelines for contextual codebase intelligence.",
+    title: "Compliance agents",
+    text: "AI agents that work through business compliance filing, step by step.",
   },
   {
     icon: <TbTopologyStar3 className="text-rose-400" />,
     title: "Workflow automation",
-    text: "Designing n8n workflows and unified data layers that cut manual effort across teams.",
-  },
-  {
-    icon: <TbBrain className="text-sky-400" />,
-    title: "Internal LLM tooling",
-    text: "Shipping lightweight, LLM-powered internal tools that improve operational efficiency.",
+    text: "5+ workflows that took recurring manual work off the tech, sales and marketing teams.",
   },
 ];
 

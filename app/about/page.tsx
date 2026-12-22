@@ -36,15 +36,14 @@ export default function AboutPage() {
               Software Engineer @ Bullit Fintech
             </Badge>
             <br />
-            An engineer who builds automation pipelines and LLM-powered internal
-            tools that cut manual effort and improve operational efficiency.
-            I&apos;m hands-on with agent orchestration, MCP servers, and
-            no-code/low-code platforms like n8n, backed by practical Python and
-            JavaScript for API integrations and data pipelines.
+            I like taking a messy, manual process and turning it into something
+            that quietly runs itself. I work across the whole problem, from the
+            first conversation about what&apos;s needed to the product people
+            use.
             <br />
             <br />
-            When I&apos;m not coding, I&apos;m probably watching anime,
-            pretending to be productive, or gaming.
+            When I&apos;m not coding, I&apos;m probably gaming or
+            exploring 3D modelling.
           </p>
         </Reveal>
 

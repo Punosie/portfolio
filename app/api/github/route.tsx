@@ -2,7 +2,9 @@
 import { redis } from "@/lib/redis";
 
 const USERNAME = "Punosie";
-const CACHE_KEY = "github:stats:v1";
+// Repos shown on /about, in this order.
+const FEATURED_REPOS = ["sk-stat", "kneadly"];
+const CACHE_KEY = "github:stats:v2";
 const CACHE_TTL = 60 * 60; // 1 hour
 
 type RepoRaw = {
@@ -22,7 +24,7 @@ export type GithubStats = {
   followers: number;
   public_repos: number;
   totalStars: number;
-  topRepos: {
+  featuredRepos: {
     name: string;
     url: string;
     description: string | null;
@@ -74,9 +76,10 @@ export async function GET() {
 
     const owned = repos.filter((r) => !r.fork);
     const totalStars = owned.reduce((sum, r) => sum + r.stargazers_count, 0);
-    const topRepos = [...owned]
-      .sort((a, b) => b.stargazers_count - a.stargazers_count)
-      .slice(0, 4)
+    const featuredRepos = FEATURED_REPOS.map((name) =>
+      owned.find((r) => r.name === name)
+    )
+      .filter((r): r is RepoRaw => r !== undefined)
       .map((r) => ({
         name: r.name,
         url: r.html_url,
@@ -93,7 +96,7 @@ export async function GET() {
       followers: user.followers,
       public_repos: user.public_repos,
       totalStars,
-      topRepos,
+      featuredRepos,
     };
 
     try {

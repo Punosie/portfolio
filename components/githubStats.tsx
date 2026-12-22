@@ -105,9 +105,9 @@ export default function GithubStats() {
             />
           </div>
 
-          {/* Top repos */}
+          {/* Featured repos */}
           <div className="grid gap-4 sm:grid-cols-2">
-            {(data?.topRepos ?? []).map((repo, i) => (
+            {(data?.featuredRepos ?? []).map((repo, i) => (
               <Reveal key={repo.name} delay={i * 0.06}>
                 <a
                   href={repo.url}
@@ -149,7 +149,7 @@ export default function GithubStats() {
             {/* Loading skeletons */}
             {!data &&
               !error &&
-              Array.from({ length: 4 }).map((_, i) => (
+              Array.from({ length: 2 }).map((_, i) => (
                 <div
                   key={i}
                   className="h-[120px] rounded-xl border border-neutral-800 bg-black/10 animate-pulse"

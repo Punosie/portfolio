@@ -68,7 +68,7 @@ export default function Home() {
         >
           Shubhankar Kaushik
           <span className="mx-2 text-neutral-600">·</span>
-          <span className="text-neutral-400">Software Engineer</span>
+          <span className="text-neutral-400">Software Development Engineer</span>
         </motion.p>
 
         {/* Pitch */}
@@ -76,9 +76,9 @@ export default function Home() {
           variants={item}
           className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-neutral-400"
         >
-          I build automation pipelines and LLM-powered internal tools — agent
-          orchestration, MCP servers, and workflow automation that cut manual
-          effort and improve operational efficiency.
+          I build AI agents that do real work, and products people use. Lately
+          that means RAG, MCP servers and turning manual processes into ones
+          that run themselves.
         </motion.p>
 
         {/* CTAs */}
