@@ -33,6 +33,20 @@ export const featured = [
       { label: "Code", href: "https://github.com/Punosie/kneadly" },
     ],
   },
+  {
+    id: "dhanmantri",
+    title: "DhanMantri",
+    tagline: "The NIFTY 50 at a glance.",
+    description:
+      "A daily market heatmap, charts back to 2000, stock comparison, a screener and a practice portfolio. Every run reloads each stock's full price history, because splits and dividends rewrite past prices.",
+    stack: "React, Express, Python, MongoDB",
+    image: "/projects/dhanmantri.webp",
+    alt: "DhanMantri market page, a heatmap of the NIFTY 50 with each company sized by value and coloured by the day's change",
+    links: [
+      { label: "Open DhanMantri", href: "https://dhanmantri-app.vercel.app" },
+      { label: "Code", href: "https://github.com/Punosie/DhanMantri" },
+    ],
+  },
 ];
 
 export const earlier = [
@@ -63,16 +77,6 @@ export const earlier = [
     stack: "Python, FastMCP",
     links: [
       { label: "Code", href: "https://github.com/Punosie/facebook-graph-mcp" },
-    ],
-  },
-  {
-    title: "DhanMantri",
-    description:
-      "NIFTY 50 dashboard with line and candlestick charts, moving averages and market news.",
-    stack: "React, Express, Python, MongoDB",
-    links: [
-      { label: "Live", href: "https://dhanmantri-app.vercel.app" },
-      { label: "Code", href: "https://github.com/Punosie/DhanMantri" },
     ],
   },
   {

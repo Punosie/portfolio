@@ -179,7 +179,7 @@
   .ink-button:active {
     translate: 0 2px;
   }
-  /* Title-card lettering, for page titles and the two big projects. */
+  /* Title-card lettering, for page titles and the big projects. */
   .title-card {
     font-family: var(--font-dela), var(--font-geist-sans), sans-serif;
     line-height: 1.02;
@@ -260,6 +260,15 @@
     .cut-l {
       margin-right: -1.5rem;
       clip-path: polygon(0 0, 100% 0, calc(100% - 3.4rem) 100%, 0 100%);
+    }
+    /* Three slanted panels whose contents are equally wide, despite the page margins. */
+    .thirds {
+      --side: calc(33.333% - 0.667rem + max(2.5rem, calc((100vw - 80rem) / 2 + 2.5rem)) / 3);
+      grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
+    }
+    .cut-m {
+      margin-inline: -1.5rem;
+      clip-path: polygon(3.4rem 0, 100% 0, calc(100% - 3.4rem) 100%, 0 100%);
     }
     .cut-r {
       margin-left: -1.5rem;

@@ -7,7 +7,7 @@ import { pageMetadata, site } from "@/lib/site";
 export const metadata = pageMetadata(
   "/project",
   "Projects",
-  "Projects by Shubhankar Kaushik: SK Stat, free statistics for agricultural research, Kneadly, B2B ordering for bakeries, and earlier AI and full-stack work."
+  "Projects by Shubhankar Kaushik: SK Stat, free statistics for agricultural research, Kneadly, B2B ordering for bakeries, DhanMantri, the NIFTY 50 at a glance, and earlier AI and full-stack work."
 );
 
 const jsonLd = {
@@ -39,14 +39,14 @@ export default function ProjectsPage() {
         <div className="shell py-10 sm:py-14">
           <h1 className="title-card text-[clamp(2.9rem,13.5vw,4.25rem)] sm:text-8xl">Projects</h1>
           <p className="mt-5 text-lg font-medium leading-snug sm:mt-6 sm:text-xl">
-            Two big ones, and six smaller ones worth a look.
+            Three big ones, and five smaller ones worth a look.
           </p>
         </div>
       </section>
       <FeaturedWork />
       <section className="bright border-t-[6px] border-black bg-paper pb-12 sm:pb-20">
         <div className="shell pb-5 pt-10 sm:pb-8 sm:pt-16">
-            <h2 className="heading">Six smaller ones</h2>
+            <h2 className="heading">Five smaller ones</h2>
             <a
               href="https://github.com/Punosie?tab=repositories"
               target="_blank"

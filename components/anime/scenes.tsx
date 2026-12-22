@@ -171,23 +171,6 @@ export const scenes: Record<string, ReactNode> = {
       ))}
     </>
   ),
-  DhanMantri: (
-    <>
-      <circle cx="222" cy="72" r="54" fill="#ff7b5c" {...ink} /><path d="M176 100A54 54 0 0 0 268 100Z" fill="#dc4a30" />
-      {[[108, 40], [88, 48], [102, 32], [62, 54], [70, 38], [36, 56], [22, 44]].map(([y, h], i) => {
-        const x = 26 + i * 39;
-        const up = i % 3 !== 1;
-        return (
-          <g key={i} className="bob" style={{ animationDelay: `${i * -0.3}s` }}>
-            <path d={`M${x + 14} ${y - 15}v${h + 30}`} {...ink} />
-            <path d={`M${x} ${y}h28v${h}h-28z`} fill={up ? "#fff" : FRAME} {...ink} />{up && <path d={`M${x + 28} ${y}v${h}h-16z`} fill={LAV} />}
-            <path d={`M${x} ${y}h28v${h}h-28z`} fill="none" {...ink} />
-          </g>
-        );
-      })}
-      <path d="M8 172H312" {...ink} />
-    </>
-  ),
   Streamify: (
     <>
       <path d="M58 122V96A102 86 0 0 1 262 96V122" fill="none" stroke="#000" strokeWidth="25" /><path d="M58 122V96A102 86 0 0 1 262 96V122" fill="none" stroke="#fff" strokeWidth="14" />

@@ -34,7 +34,7 @@ export default function Home() {
 
       <WorkPreview />
       <NextPage links={[
-        { href: "/project", text: "Six more where those came from", title: "All projects", colour: "cel-coral" },
+        { href: "/project", text: "Five more where those came from", title: "All projects", colour: "cel-coral" },
         { href: "/about", text: "What I do at work, and before that", title: "About me", colour: "cel-sky" },
       ]} />
     </>
