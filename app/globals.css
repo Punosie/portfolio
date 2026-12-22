@@ -179,7 +179,7 @@
   .ink-button:active {
     translate: 0 2px;
   }
-  /* Title-card lettering, for page titles and the big projects. */
+  /* Title-card lettering, for page titles and projects. */
   .title-card {
     font-family: var(--font-dela), var(--font-geist-sans), sans-serif;
     line-height: 1.02;
@@ -214,11 +214,11 @@
     padding-right: max(var(--tr, 0px), var(--br, 0px));
   }
   @media (min-width: 64rem) {
-    .panel-mid-left, .panel-last-left, .panel-mid-right, .panel-last-right { margin-left: -1.75rem; }
-    .panel-first-left, .panel-mid-left { --br: 1.75rem; }
-    .panel-mid-left, .panel-last-left { --tl: 1.75rem; }
-    .panel-first-right, .panel-mid-right { --tr: 1.75rem; }
-    .panel-mid-right, .panel-last-right { --bl: 1.75rem; }
+    .panel-last-left, .panel-last-right { margin-left: -1.75rem; }
+    .panel-first-left { --br: 1.75rem; }
+    .panel-last-left { --tl: 1.75rem; }
+    .panel-first-right { --tr: 1.75rem; }
+    .panel-last-right { --bl: 1.75rem; }
   }
   .caption {
     display: flex;
@@ -261,18 +261,18 @@
       margin-right: -1.5rem;
       clip-path: polygon(0 0, 100% 0, calc(100% - 3.4rem) 100%, 0 100%);
     }
-    /* Three slanted panels whose contents are equally wide, despite the page margins. */
-    .thirds {
-      --side: calc(33.333% - 0.667rem + max(2.5rem, calc((100vw - 80rem) / 2 + 2.5rem)) / 3);
-      grid-template-columns: var(--side) minmax(0, 1fr) var(--side);
-    }
-    .cut-m {
-      margin-inline: -1.5rem;
-      clip-path: polygon(3.4rem 0, 100% 0, calc(100% - 3.4rem) 100%, 0 100%);
-    }
     .cut-r {
       margin-left: -1.5rem;
       clip-path: polygon(3.4rem 0, 100% 0, 100% 100%, 0 100%);
+    }
+    /* The same edge leaning the other way, for a second row. */
+    .cut-l-up {
+      margin-right: -1.5rem;
+      clip-path: polygon(0 0, calc(100% - 3.4rem) 0, 100% 100%, 0 100%);
+    }
+    .cut-r-up {
+      margin-left: -1.5rem;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 3.4rem 100%);
     }
   }
   .slash {

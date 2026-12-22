@@ -1,6 +1,7 @@
 import Blocks from "@/components/play/blocks";
 import NextPage from "@/components/nextPage";
-import { WorkPreview } from "@/components/work";
+import Work from "@/components/work";
+import { projects } from "@/lib/projects";
 import { pageMetadata, site } from "@/lib/site";
 
 export const metadata = pageMetadata(
@@ -9,9 +10,28 @@ export const metadata = pageMetadata(
   site.description
 );
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: `Projects by ${site.name}`,
+  itemListElement: projects.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "CreativeWork",
+      name: p.title,
+      description: p.description,
+      url: p.links.find((l) => l.label !== "Watch the demo")?.href,
+      image: `${site.url}${p.image}`,
+      creator: { "@id": `${site.url}/#person` },
+    },
+  })),
+};
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="bright flex min-h-[calc(100svh-6.75rem)] flex-col bg-violet sm:min-h-[calc(100svh-4rem)]">
         <div className="shell pb-4 pt-4 sm:pb-7 sm:pt-9">
           <h1>
@@ -32,10 +52,10 @@ export default function Home() {
         <Blocks />
       </section>
 
-      <WorkPreview />
+      <Work />
       <NextPage links={[
-        { href: "/project", text: "Five more where those came from", title: "All projects", colour: "cel-coral" },
         { href: "/about", text: "What I do at work, and before that", title: "About me", colour: "cel-sky" },
+        { href: "/contact", text: "Got something messy?", title: "Say hello", colour: "cel-sun" },
       ]} />
     </>
   );

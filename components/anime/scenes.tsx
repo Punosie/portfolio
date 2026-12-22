@@ -139,57 +139,6 @@ export const scenes: Record<string, ReactNode> = {
       <Glint x={272} y={96} s={1.1} />
     </>
   ),
-  TradeSim: (
-    <>
-      {[70, 110, 56, 92, 124, 78].map((w, i) => (
-        <g key={i}>
-          <path className="grow-x" style={{ animationDelay: `${i * -0.35}s`, transformOrigin: "154px 0" }} d={`M154 ${20 + i * 25}h${-w}l-6 17h${w + 4}z`} fill="#000" />
-          <path className="grow-x" style={{ animationDelay: `${i * -0.5}s`, transformOrigin: "168px 0" }} d={`M170 ${20 + i * 25}h${206 - w - 60}l-6 17h${-(206 - w - 60)}z`} fill="#fff" {...thin} />
-        </g>
-      ))}
-      <path d="M186 4L126 92H160L136 176L216 74H176Z" fill="#ffce4a" {...ink} /><path d="M160 92L136 176L216 74H196Z" fill="#f0a020" /><path d="M186 4L126 92H160L136 176L216 74H176Z" fill="none" {...ink} />
-    </>
-  ),
-  "D2C AI Employee": (
-    <>
-      <path d="M22 20H196V78H96L74 98 76 78H22Z" fill="#fff" {...ink} /><path d="M22 64H196V78H22Z" fill={LAV} /><path d="M22 20H196V78H96L74 98 76 78H22Z" fill="none" {...ink} />
-      <path d="M42 38H170M42 54H120" fill="none" {...ink} />
-      <path className="dash" d="M200 50C258 50 214 96 262 116" fill="none" {...ink} strokeDasharray="9 12" />
-      <path d="M132 98H292V166H132Z" fill="#fff" {...ink} /><path d="M132 98H292V114H132Z" fill={FRAME} /><path d="M238 140H292V166H238Z" fill="#ffce4a" />
-      <path d="M132 114H292M132 140H292M184 98V166M238 98V166M132 98H292V166H132Z" fill="none" {...thin} />
-      <Glint x={280} y={132} s={0.8} />
-    </>
-  ),
-  "facebook-graph-mcp": (
-    <>
-      <path d="M62 92 160 36M62 92l98 54M160 36l98 56M160 146l98-54M160 36v110" fill="none" stroke="#000" strokeWidth="9" />
-      {[[62, 92, "#ffce4a", "#f0a020"], [160, 36, "#fff", LAV], [160, 146, "#6cc8ff", "#3a9be4"], [258, 92, "#ff7b5c", "#dc4a30"]].map(([x, y, c, d], i) => (
-        <g key={i} className="pulse" style={{ animationDelay: `${i * -0.4}s`, transformOrigin: `${x}px ${y}px` }}>
-          <circle cx={x} cy={y} r="26" fill={c as string} {...ink} /><path transform={`translate(${x} ${y})`} d="M-18 18A26 26 0 0 0 18-18Z" fill={d as string} />
-          <circle cx={x} cy={y} r="26" fill="none" {...ink} /><path transform={`translate(${x} ${y})`} d="M-14-9Q-10-15-3-16" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
-        </g>
-      ))}
-    </>
-  ),
-  Streamify: (
-    <>
-      <path d="M58 122V96A102 86 0 0 1 262 96V122" fill="none" stroke="#000" strokeWidth="25" /><path d="M58 122V96A102 86 0 0 1 262 96V122" fill="none" stroke="#fff" strokeWidth="14" />
-      {[34, 236].map((x, i) => (
-        <g key={x}><path d={`M${x} 98h50v66h-50z`} fill="#f0442e" {...ink} /><path d={`M${x + 50} 98v66h-36z`} fill="#b3261a" /><path d={`M${x} 98h50v66h-50z`} fill="none" {...ink} /><path d={`M${x + 11} 110v${i ? 16 : 22}`} stroke="#fff" strokeWidth="6" strokeLinecap="round" /></g>
-      ))}
-      {[48, 84, 112, 66, 94, 52].map((h, i) => (
-        <path key={i} className="grow-y" style={{ animationDelay: `${i * -0.22}s`, transformOrigin: "0 164px" }} d={`M${101 + i * 20} ${164 - h}h14v${h}h-14z`} fill={i % 2 ? "#6cc8ff" : "#fff"} {...thin} />
-      ))}
-    </>
-  ),
-  WeightMate: (
-    <>
-      <path d="M46 156A114 114 0 0 1 274 156Z" fill="#fff" {...ink} /><path d="M160 156L252 88A114 114 0 0 1 274 156Z" fill="#f0442e" /><path d="M160 156L252 88A114 114 0 0 0 190 46Z" fill="#ffce4a" /><path d="M160 156L190 46A114 114 0 0 0 86 68Z" fill="#b9f24a" />
-      <path d="M46 156A114 114 0 0 1 274 156Z" fill="none" {...ink} /><path d="M66 142l16 3M98 84l11 12M160 58v17M222 84l-11 12M254 142l-16 3" fill="none" {...ink} />
-      <path className="needle" style={{ transformOrigin: "160px 150px" }} d="M152 150L160 70L168 150Z" fill="#000" />
-      <circle cx="160" cy="150" r="16" fill={FRAME} {...ink} /><path d="M30 166H290" {...ink} strokeWidth={8} />
-    </>
-  ),
   postbox: (
     <>
       <path d="M-900 14H1300" stroke="#000" strokeWidth="14" /><path d="M-900 12H1300" stroke="#8d88b5" strokeWidth="5" />

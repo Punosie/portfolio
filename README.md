@@ -16,9 +16,8 @@ engineer building AI agents, MCP servers and full-stack products.
 
 ## Pages
 
-- `/`: a mecha arm that tidies a pile of blocks, and two project previews
+- `/`: a mecha arm that tidies a pile of blocks, and four projects (edit `lib/projects.ts`)
 - `/about`: illustrated experience, skills, education and GitHub activity
-- `/project`: featured and earlier projects (edit `lib/projects.ts`)
 - `/contact`: EmailJS-backed contact form
 
 ## Speed
