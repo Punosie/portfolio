@@ -1,145 +1,95 @@
-"use client";
-
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
-import { FaGithub, FaLinkedin, FaXTwitter } from "react-icons/fa6";
-import { ArrowRight, Download } from "lucide-react";
-import VisitCounter from "@/components/visitCounter";
+import { FeaturedWork } from "@/components/work";
+import { pageMetadata, site } from "@/lib/site";
 
-const socials = [
-  { icon: FaGithub, href: "https://github.com/Punosie", label: "GitHub" },
+export const metadata = pageMetadata(
+  "/",
+  "Shubhankar Kaushik (punosie) | AI and full-stack engineer",
+  site.description
+);
+
+const now = [
   {
-    icon: FaLinkedin,
-    href: "https://linkedin.com/in/shubhankar-kaushik",
-    label: "LinkedIn",
+    title: "SaVi",
+    text: "The company's AI assistant. I drive it from product planning to working proofs of concept.",
   },
-  { icon: FaXTwitter, href: "https://x.com/pun0sie", label: "X" },
+  {
+    title: "Government scheme recommender",
+    text: "RAG that matches businesses to the schemes they qualify for, with an MCP server so AI agents can use it.",
+  },
+  {
+    title: "Compliance agents",
+    text: "AI agents that work through business compliance filing, step by step.",
+  },
+  {
+    title: "Workflow automation",
+    text: "5+ workflows that took recurring manual work off the tech, sales and marketing teams.",
+  },
 ];
 
 export default function Home() {
-  const reduceMotion = useReducedMotion();
-
-  const container = {
-    hidden: {},
-    show: {
-      transition: { staggerChildren: reduceMotion ? 0 : 0.12 },
-    },
-  };
-  const item = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : 16 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: "easeOut" as const },
-    },
-  };
-
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-transparent p-8 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <motion.main
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="z-10 flex flex-col items-center text-center max-w-3xl"
-      >
-        {/* Availability pill */}
-        <motion.div variants={item}>
-          <span className="inline-flex items-center gap-2 rounded-full border border-neutral-700 bg-black/30 px-4 py-1.5 text-xs text-neutral-400 backdrop-blur-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-            </span>
-            SDE @ Bullit Fintech
+    <>
+      <section className="shell flex min-h-[calc(100svh-4rem)] flex-col justify-center py-16">
+        <h1>
+          <span className="block overflow-hidden pb-[0.12em]">
+            <span className="wordmark block font-bold text-white">punosie</span>
           </span>
-        </motion.div>
-
-        {/* Wordmark */}
-        <motion.h1
-          variants={item}
-          className="mt-6 py-1 font-bold text-6xl sm:text-7xl md:text-9xl tracking-wide bg-gradient-to-b from-white to-neutral-500 bg-clip-text text-transparent"
-        >
-          punosie
-        </motion.h1>
-
-        {/* Name + role */}
-        <motion.p
-          variants={item}
-          className="mt-4 text-lg sm:text-xl text-neutral-300"
-        >
-          Shubhankar Kaushik
-          <span className="mx-2 text-neutral-600">·</span>
-          <span className="text-neutral-400">Software Development Engineer</span>
-        </motion.p>
-
-        {/* Pitch */}
-        <motion.p
-          variants={item}
-          className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-neutral-400"
-        >
-          I build AI agents that do real work, and products people use. Lately
-          that means RAG, MCP servers and turning manual processes into ones
-          that run themselves.
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div
-          variants={item}
-          className="mt-8 flex flex-wrap items-center justify-center gap-3"
-        >
-          <Link
-            href="/project"
-            className="group inline-flex items-center gap-2 rounded-full bg-neutral-200 px-5 py-2.5 text-sm font-medium text-black transition hover:bg-white"
-          >
-            View Work
-            <ArrowRight
-              size={16}
-              className="transition-transform group-hover:translate-x-0.5"
-            />
-          </Link>
-          <Link
-            href="/about"
-            className="rounded-full border border-neutral-700 px-5 py-2.5 text-sm text-neutral-300 backdrop-blur-sm transition hover:border-neutral-500 hover:text-white"
-          >
-            About Me
-          </Link>
-          <Link
-            href="/contact"
-            className="rounded-full border border-neutral-700 px-5 py-2.5 text-sm text-neutral-300 backdrop-blur-sm transition hover:border-neutral-500 hover:text-white"
-          >
-            Contact
-          </Link>
+          <span className="mt-6 block max-w-3xl text-2xl leading-snug text-neutral-200 sm:text-4xl sm:leading-tight">
+            I&apos;m Shubhankar Kaushik. I build AI agents that do real work, and
+            products people use.
+          </span>
+        </h1>
+        <p className="mt-6 text-neutral-400 sm:text-lg">
+          {site.role} at Bullit Fintech, Bengaluru
+        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a href="#work" className="button">
+            See my work
+          </a>
           <a
-            href="/Shubhankar_Resume.pdf"
+            href={site.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 rounded-full border border-neutral-700 px-5 py-2.5 text-sm text-neutral-300 backdrop-blur-sm transition hover:border-purple-400 hover:text-white"
+            className="link py-2"
           >
-            <Download size={16} />
-            Résumé
+            Read my résumé
           </a>
-        </motion.div>
+        </div>
+      </section>
 
-        {/* Socials */}
-        <motion.div
-          variants={item}
-          className="mt-10 flex items-center gap-6 text-neutral-400"
-        >
-          {socials.map(({ icon: Icon, href, label }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="transition hover:scale-110 hover:text-neutral-100"
-            >
-              <Icon size={20} />
-            </a>
+      <section id="work" className="shell scroll-mt-24 pt-16">
+        <h2 className="heading mb-14">Selected work</h2>
+        <FeaturedWork />
+        <p className="mt-20">
+          <Link href="/project" className="link py-2 text-lg">
+            See all projects
+          </Link>
+        </p>
+      </section>
+
+      <section className="shell mt-32 grid gap-x-12 gap-y-10 lg:grid-cols-12">
+        <h2 className="heading lg:col-span-4">Now, at Bullit Fintech</h2>
+        <dl className="grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:col-span-8">
+          {now.map((item) => (
+            <div key={item.title}>
+              <dt className="text-xl font-semibold text-white">{item.title}</dt>
+              <dd className="mt-2 leading-relaxed text-neutral-400">
+                {item.text}
+              </dd>
+            </div>
           ))}
-        </motion.div>
-      </motion.main>
+        </dl>
+      </section>
 
-      <VisitCounter />
-    </div>
+      <section className="shell mt-32">
+        <h2 className="heading max-w-3xl">
+          Got a messy, manual process? I&apos;d like to hear about it.
+        </h2>
+        <Link href="/contact" className="button mt-8">
+          Send me a message
+        </Link>
+      </section>
+    </>
   );
 }

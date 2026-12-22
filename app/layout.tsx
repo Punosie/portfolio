@@ -1,60 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
-import ParticlesBackground from "@/components/particlesBackground";
+import Constellation from "@/components/constellation";
+import SiteHeader from "@/components/siteHeader";
+import SiteFooter from "@/components/siteFooter";
+import VisitCounter from "@/components/visitCounter";
+import { site, socials } from "@/lib/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const siteUrl = "https://punosie.vercel.app";
+const geist = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "Shubhankar Kaushik — Software Engineer",
-    template: "%s · Shubhankar Kaushik",
+  metadataBase: new URL(site.url),
+  title: { default: site.name, template: `%s | ${site.name}` },
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
-  description:
-    "Software engineer building automation pipelines and LLM-powered internal tools. Hands-on with agent orchestration, MCP servers, n8n, Python and JavaScript.",
-  keywords: [
-    "Shubhankar Kaushik",
-    "Software Engineer",
-    "AI Engineer",
-    "Automation",
-    "MCP",
-    "Agent Orchestration",
-    "n8n",
-    "Python",
-    "React",
-    "Next.js",
-    "Portfolio",
-  ],
-  authors: [{ name: "Shubhankar Kaushik", url: siteUrl }],
-  creator: "Shubhankar Kaushik",
-  alternates: { canonical: siteUrl },
-  openGraph: {
-    type: "website",
-    url: siteUrl,
-    title: "Shubhankar Kaushik — Software Engineer",
-    description:
-      "Building automation pipelines and LLM-powered internal tools. AI agents, MCP servers, and workflow automation.",
-    siteName: "Shubhankar Kaushik",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Shubhankar Kaushik — Software Engineer",
-    description:
-      "Building automation pipelines and LLM-powered internal tools. AI agents, MCP servers, and workflow automation.",
-    creator: "@pun0sie",
-  },
-  icons: { icon: "/favicon.ico" },
 };
 
 export const viewport: Viewport = {
@@ -62,18 +27,74 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      alternateName: "punosie",
+      inLanguage: "en",
+      publisher: { "@id": `${site.url}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.name,
+      alternateName: "punosie",
+      url: site.url,
+      jobTitle: site.role,
+      description: site.description,
+      worksFor: { "@type": "Organization", name: "Bullit Fintech" },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "Jaypee Institute of Information Technology, Noida",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Bengaluru",
+        addressCountry: "IN",
+      },
+      knowsAbout: [
+        "AI agents",
+        "Model Context Protocol",
+        "Retrieval-augmented generation",
+        "Workflow automation",
+        "Python",
+        "React",
+      ],
+      sameAs: socials.map((s) => s.href),
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-neutral-200`}
+        className={`${geist.variable} flex min-h-screen flex-col font-sans antialiased`}
       >
-        <ParticlesBackground />
-        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:text-black"
+        >
+          Skip to content
+        </a>
+        <Constellation />
+        <SiteHeader />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+        <VisitCounter />
       </body>
     </html>
   );

@@ -15,13 +15,15 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react"; // optional spinner icon
+import { site } from "@/lib/site";
+
+const inputClass =
+  "h-auto border-white/20 bg-black px-4 py-3 text-base text-white md:text-base";
 
 const formSchema = z.object({
-  name: z.string().min(2, { message: "Name is required" }),
-  email: z.string().email(),
-  message: z.string().min(5),
+  name: z.string().trim().min(2, "Enter your name"),
+  email: z.email("Enter an email address I can reply to"),
+  message: z.string().trim().min(5, "Write a short message"),
 });
 
 export default function FeedbackForm() {
@@ -42,6 +44,7 @@ export default function FeedbackForm() {
     try {
       setLoading(true);
       setError(false);
+      setSubmitted(false);
       await emailjs.send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
         process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
@@ -63,22 +66,19 @@ export default function FeedbackForm() {
   };
 
   return (
-    <div className="flex animate-fade animate-ease-in items-center justify-center px-4 py-20 sm:px-8 w-5xl">
-      <div className="w-full max-w-xl bg-transparent backdrop-blur-xs p-8 rounded-xl border border-neutral-700 text-neutral-200 shadow-md">
-        <h2 className="text-2xl font-bold mb-6 text-center">Get in touch</h2>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6" noValidate>
             <FormField
               control={form.control}
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Your Name</FormLabel>
+                  <FormLabel>Name</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
-                      placeholder="John Doe"
-                      className="bg-neutral-900 text-neutral-100"
+                      autoComplete="name"
+                      className={inputClass}
                     />
                   </FormControl>
                   <FormMessage />
@@ -94,8 +94,9 @@ export default function FeedbackForm() {
                   <FormControl>
                     <Input
                       {...field}
-                      placeholder="you@example.com"
-                      className="bg-neutral-900 text-neutral-100"
+                      type="email"
+                      autoComplete="email"
+                      className={inputClass}
                     />
                   </FormControl>
                   <FormMessage />
@@ -110,10 +111,9 @@ export default function FeedbackForm() {
                   <FormLabel>Message</FormLabel>
                   <FormControl>
                     <Textarea
-                      rows={5}
+                      rows={6}
                       {...field}
-                      placeholder="Type your feedback..."
-                      className="bg-neutral-900 text-neutral-100"
+                      className={`${inputClass} min-h-44`}
                     />
                   </FormControl>
                   <FormMessage />
@@ -121,36 +121,31 @@ export default function FeedbackForm() {
               )}
             />
 
-            <Button
+            <button
               type="submit"
-              variant="outline"
               disabled={loading}
-              className="w-full bg-transparent border-neutral-600 text-neutral-300 hover:bg-neutral-900 hover:text-white transition-all duration-200"
+              className="button cursor-pointer disabled:cursor-default disabled:opacity-60"
             >
-              {loading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Sending...
-                </>
-              ) : (
-                "Send Message"
+              {loading ? "Sending message" : "Send message"}
+            </button>
+
+            <div aria-live="polite">
+              {submitted && (
+                <p className="text-emerald-300">
+                  Message sent. I&apos;ll reply to the email you gave.
+                </p>
               )}
-            </Button>
-
-            {submitted && !loading && (
-              <p className="text-green-400 text-sm text-center mt-3 animate-fade-in">
-                ✅ Your message has been sent!
-              </p>
-            )}
-
-            {error && !loading && (
-              <p className="text-red-400 text-sm text-center mt-3 animate-fade-in">
-                ⚠️ Something went wrong. Please try again or email me directly.
-              </p>
-            )}
+              {error && (
+                <p className="text-red-300">
+                  The message didn&apos;t send. Try again, or email{" "}
+                  <a href={`mailto:${site.email}`} className="link break-all">
+                    {site.email}
+                  </a>
+                  .
+                </p>
+              )}
+            </div>
           </form>
         </Form>
-      </div>
-    </div>
   );
 }

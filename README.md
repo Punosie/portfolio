@@ -1,27 +1,32 @@
 # punosie — Shubhankar Kaushik's Portfolio
 
-Personal portfolio of **Shubhankar Kaushik**, a software engineer building
-automation pipelines and LLM-powered internal tools (agent orchestration, MCP
-servers, workflow automation).
+Personal portfolio of **Shubhankar Kaushik**, a software development
+engineer building AI agents, MCP servers and full-stack products.
 
 **Live:** <https://punosie.vercel.app>
 
 ## Tech stack
 
-- [Next.js 15](https://nextjs.org) (App Router) + React 19 + TypeScript
+- [Next.js 16](https://nextjs.org) (App Router) + React 19 + TypeScript
 - [Tailwind CSS v4](https://tailwindcss.com)
-- [Motion](https://motion.dev) for page transitions and scroll reveals
-- [tsParticles](https://particles.js.org) animated background
-- [Upstash Redis](https://upstash.com) for the visit counter and cached GitHub stats
+- Canvas constellation background (`components/constellation.tsx`), no library
+- [Upstash Redis](https://upstash.com) for the visit counter
 - [EmailJS](https://www.emailjs.com) for the contact form
-- Radix UI primitives, `react-icons`, `lucide-react`
+- Radix UI primitives for the form
 
 ## Pages
 
-- `/` — animated hero with pitch, CTAs, and résumé download
-- `/about` — bio, "what I'm building now", skills, experience/education timelines, GitHub stats
-- `/project` — project cards with tech stacks and live/GitHub links
-- `/contact` — EmailJS-backed contact form
+- `/`: intro, selected work and current role
+- `/about`: experience, skills, education and GitHub activity
+- `/project`: featured and earlier projects (edit `lib/projects.ts`)
+- `/contact`: EmailJS-backed contact form
+
+## SEO
+
+`app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts` and `app/opengraph-image.tsx`
+generate those files. `pageMetadata()` in `lib/site.ts` gives each page its own title,
+description, canonical URL and share card. Update the date in `app/sitemap.ts` when
+content changes.
 
 ## Getting started
 
@@ -37,7 +42,7 @@ Open [http://localhost:3000](http://localhost:3000).
 Create a `.env.local` with:
 
 ```bash
-# Upstash Redis (visit counter + GitHub cache)
+# Upstash Redis (visit counter)
 NEXT_PUBLIC_UPSTASH_REDIS_REST_URL=...
 NEXT_PUBLIC_UPSTASH_REDIS_REST_TOKEN=...
 
@@ -46,7 +51,7 @@ NEXT_PUBLIC_EMAILJS_SERVICE_ID=...
 NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=...
 NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=...
 
-# Optional: raises the GitHub API rate limit for /api/github
+# Optional: raises the GitHub API rate limit for the About page
 GITHUB_TOKEN=...
 ```
 

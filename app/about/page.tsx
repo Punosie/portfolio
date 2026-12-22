@@ -1,71 +1,130 @@
-import Skills from "@/components/skills";
-import ExperienceTimeline from "@/components/expTimeline";
-import EducationTimeline from "@/components/eduTimeline";
-import Now from "@/components/now";
+import type { ReactNode } from "react";
 import GithubStats from "@/components/githubStats";
-import Reveal from "@/components/reveal";
-import { Navbar } from "@/components/ui/navbar";
-import { Badge } from "@/components/ui/badge";
+import { pageMetadata, site } from "@/lib/site";
 
-export const metadata = {
-  title: "About",
-  description:
-    "Shubhankar Kaushik — software engineer building automation pipelines and LLM-powered internal tools. Experience, skills, and education.",
-};
+export const metadata = pageMetadata(
+  "/about",
+  "About",
+  "Shubhankar Kaushik is a software development engineer at Bullit Fintech, Bengaluru. Experience in AI agents, RAG, MCP servers, automation and robotics."
+);
+
+const experience = [
+  {
+    company: "Bullit Fintech",
+    role: "Software Development Engineer",
+    place: "Bengaluru",
+    dates: "Aug 2025 to now",
+    points: [
+      "Driving product planning and implementation for SaVi, the company's AI assistant, through to working proofs of concept.",
+      "Developing a RAG-based recommender that matches businesses to government schemes, with an MCP server for the scheme engine.",
+      "Building AI agents for business compliance filing, with structured data retrieval, tool integrations and multi-step tasks.",
+      "Managing mobile-app delivery and finalising website and app UI/UX with the design team.",
+      "Automated 5+ recurring workflows across tech, sales and marketing.",
+    ],
+  },
+  {
+    company: "Orangewood Labs",
+    role: "SDE Intern",
+    place: "Noida",
+    dates: "May to Nov 2024",
+    points: [
+      "Automated internal model-training workflows, improving iteration speed by 30%.",
+      "Containerised the software stack, cutting setup effort by 50% across Linux and Windows.",
+      "Turned concepts into working implementations on 6-DOF robotic arms.",
+    ],
+  },
+];
+
+const skills = [
+  ["AI and automation", "MCP servers, agent orchestration, RAG, n8n, OpenCV"],
+  ["Languages", "Python, JavaScript, TypeScript, SQL"],
+  ["Backend and data", "FastAPI, Node.js, Express, MongoDB, Firebase, ETL"],
+  ["Frontend", "React, Next.js, Three.js, Tailwind CSS"],
+  ["Tools", "Docker, Git, Linux, Vercel, Figma, Blender"],
+];
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="mt-20 grid gap-x-12 gap-y-8 border-t border-white/10 pt-10 lg:grid-cols-12">
+      <h2 className="heading lg:col-span-4">{title}</h2>
+      <div className="min-w-0 lg:col-span-8">{children}</div>
+    </section>
+  );
+}
 
 export default function AboutPage() {
   return (
-    <div className="relative animate-fade animate-ease-in min-h-screen bg-transparent font-[family-name:var(--font-geist-sans)] overflow-hidden">
-      <div className="fixed bottom-6 sm:top-6 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none">
-        <div className="pointer-events-auto">
-          <Navbar />
+    <div className="shell pt-16 sm:pt-24">
+      <h1 className="title">About me</h1>
+      <p className="lead">
+        I&apos;m Shubhankar. I like taking a messy, manual process and turning it
+        into something that quietly runs itself. I work across the whole
+        problem, from the first conversation about what&apos;s needed to the
+        product people use.
+      </p>
+      <p className="mt-6 max-w-2xl leading-relaxed text-neutral-400">
+        When I&apos;m not coding, I&apos;m probably gaming or exploring 3D
+        modelling.
+      </p>
+      <a
+        href={site.resume}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="button mt-8"
+      >
+        Read my résumé
+      </a>
+
+      <Section title="Experience">
+        <div className="space-y-14">
+          {experience.map((job) => (
+            <article key={job.company}>
+              <h3 className="text-2xl font-semibold text-white">
+                {job.company}
+              </h3>
+              <p className="mt-1 text-neutral-300">
+                {job.role}, {job.place}
+              </p>
+              <p className="mt-1 text-sm text-neutral-400">{job.dates}</p>
+              <ul className="mt-5 max-w-prose list-disc space-y-2.5 pl-5 leading-relaxed text-neutral-300 marker:text-purple-400">
+                {job.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
-      </div>
+      </Section>
 
-      {/* Foreground content */}
-      <div className="relative z-10 p-8 pb-20 sm:p-20 max-w-6xl mx-auto text-neutral-300">
-        {/* Intro */}
-        <Reveal>
-          <h1 className="text-4xl sm:text-6xl font-bold text-neutral-200 mb-6 tracking-tight text-center sm:text-left">
-            About Me
-          </h1>
-          <p className="max-w-3xl leading-relaxed text-sm sm:text-base text-neutral-400 text-center sm:text-left">
-            Hey, I&apos;m{" "}
-            <span className="text-neutral-200 font-semibold">Shubhankar</span> —{" "}
-            <Badge className="bg-neutral-900 text-sm border-neutral-700 text-neutral-300 my-2">
-              Software Engineer @ Bullit Fintech
-            </Badge>
-            <br />
-            I like taking a messy, manual process and turning it into something
-            that quietly runs itself. I work across the whole problem, from the
-            first conversation about what&apos;s needed to the product people
-            use.
-            <br />
-            <br />
-            When I&apos;m not coding, I&apos;m probably gaming or
-            exploring 3D modelling.
-          </p>
-        </Reveal>
+      <Section title="Skills">
+        <dl className="space-y-5">
+          {skills.map(([area, list]) => (
+            <div key={area} className="gap-6 sm:grid sm:grid-cols-[11rem_1fr]">
+              <dt className="text-neutral-400">{area}</dt>
+              <dd className="mt-1 text-neutral-100 sm:mt-0">{list}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
 
-        {/* What I'm building now */}
-        <Now />
+      <Section title="Education">
+        <h3 className="text-2xl font-semibold text-white">
+          Jaypee Institute of Information Technology, Noida
+        </h3>
+        <p className="mt-1 text-neutral-300">
+          B.Tech, Electronics and Communication Engineering
+        </p>
+        <p className="mt-1 text-sm text-neutral-400">Oct 2021 to Jul 2025</p>
+        <p className="mt-5 max-w-prose leading-relaxed text-neutral-300">
+          President of the Electronics Hub, leading a core team of 10+ and
+          coordinating 50+ volunteers, including for a 500+ attendee
+          orientation.
+        </p>
+      </Section>
 
-        {/* Skills */}
-        <Skills />
-
-        {/* Experience + Education */}
-        <div className="flex flex-col lg:flex-row gap-12 mt-24">
-          <div className="w-full lg:w-1/2">
-            <ExperienceTimeline />
-          </div>
-          <div className="w-full lg:w-1/2">
-            <EducationTimeline />
-          </div>
-        </div>
-
-        {/* GitHub */}
+      <Section title="On GitHub">
         <GithubStats />
-      </div>
+      </Section>
     </div>
   );
 }
