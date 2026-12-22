@@ -18,11 +18,11 @@ const skills = [
   ["Tools", "Docker, Git, Linux, Vercel, Figma, Blender"],
 ];
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <section className="grid gap-x-16 gap-y-6 lg:grid-cols-12">
-      <h2 className="heading lg:col-span-4">{title}</h2>
-      <div className="min-w-0 lg:col-span-8">{children}</div>
+    <section className={`min-w-0 border-t-[3px] border-black pt-5 ${className}`}>
+      <h2 className="heading">{title}</h2>
+      <div className="mt-4">{children}</div>
     </section>
   );
 }
@@ -30,9 +30,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 export default function AboutPage() {
   return (
     <>
-    <section className="bright bg-sky">
+    <section className="cel-sky rays bright [--at:12%_120%]">
       <div className="shell grid items-center gap-x-14 gap-y-8 py-12 sm:py-16 lg:grid-cols-12">
-        <h1 className="dela text-[clamp(2.75rem,13vw,4rem)] sm:text-7xl lg:col-span-6">About me</h1>
+        <h1 className="title-card text-[clamp(2.9rem,13.5vw,4.25rem)] sm:text-8xl lg:col-span-6">About me</h1>
         <div className="lg:col-span-6">
           <p className="text-lg font-medium leading-relaxed sm:text-xl sm:leading-relaxed">
             I&apos;m Shubhankar. I like taking a messy, manual process and
@@ -50,40 +50,42 @@ export default function AboutPage() {
       </div>
     </section>
 
+    <div className="bright border-t-[6px] border-black bg-paper pb-12 pt-2 sm:pb-20">
     <Experience />
 
-    <div className="shell space-y-16 py-16 sm:py-20">
+    <div className="shell mt-6 grid gap-x-16 gap-y-12 lg:grid-cols-2">
       <Section title="Skills">
-        <dl className="space-y-5">
+        <dl className="space-y-3">
           {skills.map(([area, list]) => (
-            <div key={area} className="gap-6 sm:grid sm:grid-cols-[11rem_1fr]">
-              <dt className="text-neutral-300">{area}</dt>
-              <dd className="mt-1 text-neutral-100 sm:mt-0">{list}</dd>
+            <div key={area} className="gap-6 sm:grid sm:grid-cols-[10rem_1fr]">
+              <dt className="font-semibold">{area}</dt>
+              <dd className="sm:mt-0">{list}</dd>
             </div>
           ))}
         </dl>
       </Section>
 
       <Section title="Education">
-        <h3 className="text-2xl font-semibold text-white">
+        <h3 className="text-xl font-semibold">
           Jaypee Institute of Information Technology, Noida
         </h3>
-        <p className="mt-1 text-neutral-300">
+        <p className="mt-1">
           B.Tech, Electronics and Communication Engineering
         </p>
-        <p className="mt-1 text-neutral-300">Oct 2021 to Jul 2025</p>
-        <p className="mt-5 max-w-prose leading-relaxed text-neutral-300">
+        <p className="mt-1">Oct 2021 to Jul 2025</p>
+        <p className="mt-3 max-w-prose leading-relaxed">
           President of the Electronics Hub, leading a core team of 10+ and
           coordinating 50+ volunteers, including for a 500+ attendee
           orientation.
         </p>
       </Section>
 
-      <Section title="On GitHub">
+      <Section title="On GitHub" className="lg:col-span-2">
         <GithubStats />
       </Section>
     </div>
-    <NextPage links={[{ href: "/contact", text: "Got something messy?", title: "Say hello", colour: "text-sun" }]} />
+    </div>
+    <NextPage links={[{ href: "/contact", text: "Got something messy?", title: "Say hello", colour: "cel-sun" }]} />
     </>
   );
 }

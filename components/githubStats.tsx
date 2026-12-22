@@ -24,7 +24,7 @@ export default async function GithubStats() {
 
   return (
     <>
-      <p className="max-w-prose leading-relaxed text-neutral-300">
+      <p className="max-w-prose leading-relaxed">
         {user && `${user.public_repos} public repositories so far. `}
         The code for SK Stat, Kneadly and most of what I build is on{" "}
         <a
@@ -38,7 +38,6 @@ export default async function GithubStats() {
         .
       </p>
       <div className="mt-6 overflow-x-auto">
-        {/* The chart is drawn for white pages: invert it, then restore its purple. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/api/contributions"
@@ -46,7 +45,7 @@ export default async function GithubStats() {
           width={663}
           height={104}
           loading="lazy"
-          className="h-auto w-full min-w-[600px] [filter:invert(1)_hue-rotate(180deg)]"
+          className="h-auto w-full min-w-[600px]"
         />
       </div>
     </>

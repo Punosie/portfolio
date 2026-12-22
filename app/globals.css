@@ -179,7 +179,7 @@
   .ink-button:active {
     translate: 0 2px;
   }
-  /* Title-card lettering, for the name on the homepage only. */
+  /* Title-card lettering, for page titles and the two big projects. */
   .title-card {
     font-family: var(--font-dela), var(--font-geist-sans), sans-serif;
     line-height: 1.02;
@@ -194,6 +194,40 @@
     line-height: 1.12;
     letter-spacing: -0.01em;
   }
+  /* Soft focus lines, tone on tone. Set --at to move where they meet. */
+  .rays {
+    --soft: color-mix(in srgb, var(--d) 30%, var(--c));
+    background: repeating-conic-gradient(from 3deg at var(--at, 50% 42%), var(--soft) 0 2.2deg, var(--c) 2.2deg 10deg);
+  }
+  /* Inked manga panels. The four offsets slant the sides, and the inner layer inherits them. */
+  .panel,
+  .panel-in {
+    clip-path: polygon(var(--tl, 0px) 0, calc(100% - var(--tr, 0px)) 0, calc(100% - var(--br, 0px)) 100%, var(--bl, 0px) 100%);
+  }
+  .panel {
+    padding: 3px;
+    background: #000;
+    color: #000;
+  }
+  .panel-in {
+    padding-left: max(var(--tl, 0px), var(--bl, 0px));
+    padding-right: max(var(--tr, 0px), var(--br, 0px));
+  }
+  @media (min-width: 64rem) {
+    .panel-mid-left, .panel-last-left, .panel-mid-right, .panel-last-right { margin-left: -1.75rem; }
+    .panel-first-left, .panel-mid-left { --br: 1.75rem; }
+    .panel-mid-left, .panel-last-left { --tl: 1.75rem; }
+    .panel-first-right, .panel-mid-right { --tr: 1.75rem; }
+    .panel-mid-right, .panel-last-right { --bl: 1.75rem; }
+  }
+  .caption {
+    display: flex;
+    flex-direction: column;
+    margin: 0.625rem;
+    border: 2.5px solid #000;
+    background: #fff;
+    padding: 0.75rem 1rem;
+  }
   .tab {
     clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
   }
@@ -204,14 +238,18 @@
   .shot {
     border: 3px solid #000;
     background: #000;
-    transition: translate 0.15s;
+    box-shadow: 8px 8px 0 #000;
+    transition: translate 0.15s, box-shadow 0.15s;
   }
   a:hover > .shot {
-    translate: 0 -4px;
+    translate: -3px -3px;
+    box-shadow: 11px 11px 0 #000;
   }
   .letter {
     overflow: hidden;
+    border: 3px solid #000;
     background: #fff;
+    box-shadow: 8px 8px 0 #000;
     padding: clamp(1.25rem, 4vw, 2rem);
   }
   .sent {

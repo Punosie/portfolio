@@ -3,7 +3,7 @@ import Link from "next/link";
 import { featured } from "@/lib/projects";
 
 type Project = (typeof featured)[number];
-const colours: Record<string, string> = { "SK Stat": "bg-lime", Kneadly: "bg-sun" };
+const colours: Record<string, string> = { "SK Stat": "cel-lime", Kneadly: "cel-sun" };
 
 function Shot({ p, priority, sizes }: { p: Project; priority?: boolean; sizes: string }) {
   return (
@@ -21,12 +21,12 @@ export function WorkPreview() {
         <Link
           key={p.id}
           href={`/project#${p.id}`}
-          className={`${colours[p.title]} bright group flex flex-col justify-center gap-6 py-10 sm:py-14 ${i ? "cut-r gutter-r gutter-l lg:!pl-20" : "cut-l gutter-l gutter-r lg:!pr-20"}`}
+          className={`${colours[p.title]} rays bright group flex [--at:50%_40%] flex-col justify-center gap-6 py-10 sm:py-14 ${i ? "cut-r gutter-r gutter-l lg:!pl-20" : "cut-l gutter-l gutter-r lg:!pr-20"}`}
         >
           <Shot p={p} sizes="(min-width: 1024px) 560px, 100vw" />
           <span>
-            <span className="dela block text-3xl sm:text-4xl">{p.title}</span>
-            <span className="mt-1.5 block text-lg font-medium leading-snug sm:text-xl">{p.tagline}</span>
+            <span className="title-card block text-4xl sm:text-5xl">{p.title}</span>
+            <span className="mt-3 block text-lg font-medium leading-snug sm:text-xl">{p.tagline}</span>
             <span className="mt-3 inline-block border-b-2 border-black pb-0.5 font-semibold group-hover:pb-1.5">See the project</span>
           </span>
         </Link>
@@ -39,11 +39,11 @@ export function FeaturedWork() {
   return featured.map((p, i) => {
     const [main, ...rest] = p.links;
     return (
-      <article key={p.id} id={p.id} className={`${colours[p.title]} bright scroll-mt-12 border-t-[6px] border-black sm:scroll-mt-16`}>
+      <article key={p.id} id={p.id} className={`${colours[p.title]} rays bright scroll-mt-12 ${i % 2 ? "[--at:72%_50%]" : "[--at:28%_50%]"} border-t-[6px] border-black sm:scroll-mt-16`}>
         <div className="shell grid gap-10 py-12 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-14">
           <div className={`lg:col-span-5 ${i % 2 ? "" : "lg:order-2"}`}>
-            <h2 className="dela text-4xl sm:text-5xl">{p.title}</h2>
-            <p className="mt-3 text-xl font-semibold leading-snug sm:text-2xl">{p.tagline}</p>
+            <h2 className="title-card text-5xl sm:text-6xl">{p.title}</h2>
+            <p className="mt-5 text-xl font-semibold leading-snug sm:text-2xl">{p.tagline}</p>
             <p className="mt-4 max-w-prose text-lg leading-relaxed">{p.description}</p>
             <p className="mt-3 font-semibold">{p.stack}</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">

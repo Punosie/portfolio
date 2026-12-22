@@ -1,26 +1,21 @@
-import Scene from "@/components/anime/scenes";
+import Panel from "@/components/anime/panel";
 import { earlier } from "@/lib/projects";
+
+const colours = ["cel-coral", "cel-sky", "cel-violet", "cel-lime", "cel-sun", "cel-coral"];
+const places = ["first", "mid", "last"] as const;
 
 export default function EarlierWork() {
   return (
-    <ul className="bright grid gap-1.5 bg-black sm:grid-cols-2 lg:grid-cols-3">
-      {earlier.map((p) => {
-        const [main, code] = p.links;
-        return (
-          <li key={p.title} className="tile relative flex bg-paper">
-            <Scene name={p.title} className="flex w-28 shrink-0 items-center bg-coral p-3 sm:w-36" />
-            <div className="min-w-0 flex-1 px-4 pb-3 pt-5 sm:px-5">
-              <h3 className="dela break-words text-lg sm:text-xl">
-                <a href={main.href} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">{p.title}</a>
-              </h3>
-              <p className="mt-1.5 leading-normal">{p.description}</p>
-              {code && (
-                <a href={code.href} target="_blank" rel="noopener noreferrer" aria-label={`Code, ${p.title}`} className="link relative z-10 inline-block py-2.5 font-semibold">Code</a>
-              )}
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {earlier.map((p, i) => (
+        <Panel key={p.title} row art="sm:min-h-40" scene={p.title} colour={colours[i]} title={p.title} text={p.description} href={p.links[0].href} at={places[i % 3]} lean={i < 3 ? "left" : "right"} className={i < 3 ? "lg:[&_.caption]:min-h-[12.75rem]" : "lg:[&_.caption]:min-h-[11.25rem]"}>
+          <p className="mt-auto flex gap-5">
+            {p.links.map((l) => (
+              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" aria-label={`${l.label}, ${p.title}`} className="link relative z-10 py-2.5 font-semibold">{l.label}</a>
+            ))}
+          </p>
+        </Panel>
+      ))}
+    </div>
   );
 }
