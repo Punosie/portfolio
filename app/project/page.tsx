@@ -53,10 +53,10 @@ const techIconMap: Record<string, { icon: React.ReactNode; color: string }> = {
 const featured = [
   {
     title: "SK Stat",
-    image: "/projects/sk-stat-dark.svg",
-    alt: "SK Stat: free statistics for agricultural research, checked against R, statsmodels and SciPy. 48 analyses. Built with Shashank.",
+    image: "/projects/sk-stat.webp",
+    alt: "SK Stat: from raw field data to thesis-ready tables",
     description:
-      "A free web app that takes researchers from raw field-trial data to thesis-ready tables. Results are checked against R, statsmodels and SciPy to 4 decimals.",
+      "Free statistics for agricultural research: 48 analyses, checked against R, statsmodels and SciPy to 4 decimals. Built with Shashank.",
     links: [
       { label: "Live", href: "https://sk-stat.vercel.app" },
       { label: "Code", href: "https://github.com/Punosie/sk-stat" },
@@ -64,8 +64,8 @@ const featured = [
   },
   {
     title: "Kneadly",
-    image: "/projects/kneadly-dark.svg",
-    alt: "Kneadly: one order sheet for every branch, with a purchase order and GST invoice for each.",
+    image: "/projects/kneadly.webp",
+    alt: "Kneadly: one order sheet for every bakery branch",
     description:
       "White-label B2B ordering for bakeries. Clients order for all their branches at once, and both sides follow each order from acceptance to dispatch.",
     links: [
@@ -170,21 +170,21 @@ export default function ProjectsPage() {
         </div>
 
         {/* Featured */}
-        <div className="grid gap-8 md:grid-cols-2 max-w-5xl mx-auto mb-20">
+        <div className="grid gap-14 max-w-5xl mx-auto mb-24">
           {featured.map((project) => (
             <article key={project.title}>
               <a
                 href={project.links[0].href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-2xl transition-transform duration-300 hover:scale-[1.02]"
+                className="block rounded-2xl transition-transform duration-300 hover:scale-[1.01]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={project.image}
                   alt={project.alt}
-                  width={820}
-                  height={600}
+                  width={2400}
+                  height={880}
                   className="w-full h-auto"
                 />
               </a>
