@@ -33,10 +33,10 @@ export default function Home() {
       </section>
 
       <WorkPreview />
-      <div className="grid gap-2.5 bg-black lg:grid-cols-2 lg:gap-0">
-        <NextPage href="/project" colour="cel-coral" text="Six more where those came from" title="All projects" side="left" />
-        <NextPage href="/about" colour="cel-sky" text="What I do at work, and before that" title="About me" side="right" />
-      </div>
+      <NextPage links={[
+        { href: "/project", text: "Six more where those came from", title: "All projects", colour: "text-coral" },
+        { href: "/about", text: "What I do at work, and before that", title: "About me", colour: "text-sky" },
+      ]} />
     </>
   );
 }

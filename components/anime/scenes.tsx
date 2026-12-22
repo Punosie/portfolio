@@ -226,10 +226,9 @@ export const scenes: Record<string, ReactNode> = {
   ),
 };
 
-/** The drawing, on focus lines. Text never sits on top of these. */
-export default function Scene({ name, colour, className = "" }: { name: string; colour: string; className?: string }) {
+export default function Scene({ name, className = "" }: { name: string; className?: string }) {
   return (
-    <div className={`${colour} rays overflow-hidden ${className}`}>
+    <div className={`overflow-hidden ${className}`}>
       <svg viewBox="0 0 320 180" className="h-full w-full overflow-visible" aria-hidden="true">{scenes[name]}</svg>
     </div>
   );

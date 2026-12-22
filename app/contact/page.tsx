@@ -13,10 +13,10 @@ export default function ContactPage() {
   const links = socials.filter((s) => s.label === "LinkedIn" || s.label === "GitHub");
   return (
     <div className="grid bg-black lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2">
-      <div className="cel-sun cel bright cut-l flex flex-col">
+      <div className="bright cut-l bg-sun flex flex-col">
         <div className="gutter-l gutter-r pt-10 sm:pt-14 lg:!pr-20">
-          <h1 className="title-card text-[clamp(3rem,14vw,4.5rem)] sm:text-7xl">Say hello</h1>
-          <p className="mt-6 max-w-prose text-xl font-semibold leading-snug">
+          <h1 className="dela text-[clamp(2.75rem,13vw,4rem)] sm:text-7xl">Say hello</h1>
+          <p className="mt-4 max-w-prose text-lg font-medium sm:mt-6 sm:text-xl leading-snug">
             Tell me about a project, a role or a process that needs fixing.
           </p>
           <p className="mt-2.5">
@@ -31,9 +31,9 @@ export default function ContactPage() {
           </div>
           <p className="mt-4 font-semibold">Bengaluru, India (IST)</p>
         </div>
-        <Scene name="postbox" colour="cel-sun" className="tile mt-6 min-h-52 flex-1 basis-0 px-4 lg:pr-16" />
+        <Scene name="postbox" className="tile mt-6 min-h-52 flex-1 basis-0 px-4 lg:pr-16" />
       </div>
-      <div className="cel-coral cel bright cut-r gutter-r gutter-l flex items-center border-t-[10px] border-black py-12 lg:border-0 lg:!pl-20">
+      <div className="bright gutter-r gutter-l flex items-center py-10 lg:!pl-14">
         <FeedbackForm />
       </div>
     </div>

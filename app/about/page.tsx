@@ -30,9 +30,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 export default function AboutPage() {
   return (
     <>
-    <section className="cel-sky cel bright">
+    <section className="bright bg-sky">
       <div className="shell grid items-center gap-x-14 gap-y-8 py-12 sm:py-16 lg:grid-cols-12">
-        <h1 className="title-card text-[clamp(3rem,14vw,4.5rem)] sm:text-8xl lg:col-span-6">About me</h1>
+        <h1 className="dela text-[clamp(2.75rem,13vw,4rem)] sm:text-7xl lg:col-span-6">About me</h1>
         <div className="lg:col-span-6">
           <p className="text-lg font-medium leading-relaxed sm:text-xl sm:leading-relaxed">
             I&apos;m Shubhankar. I like taking a messy, manual process and
@@ -52,7 +52,7 @@ export default function AboutPage() {
 
     <Experience />
 
-    <div className="shell space-y-24 py-20 sm:py-28">
+    <div className="shell space-y-16 py-16 sm:py-20">
       <Section title="Skills">
         <dl className="space-y-5">
           {skills.map(([area, list]) => (
@@ -83,7 +83,7 @@ export default function AboutPage() {
         <GithubStats />
       </Section>
     </div>
-    <NextPage href="/contact" colour="cel-sun" text="Got something messy?" title="Say hello" />
+    <NextPage links={[{ href: "/contact", text: "Got something messy?", title: "Say hello", colour: "text-sun" }]} />
     </>
   );
 }

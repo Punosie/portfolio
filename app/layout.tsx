@@ -75,7 +75,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body
         className={`${geist.variable} ${dela.variable} flex min-h-screen flex-col font-sans antialiased`}
       >

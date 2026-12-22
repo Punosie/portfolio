@@ -29,7 +29,7 @@ export default async function OpengraphImage() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#c084fc", color: "#000" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", padding: "58px 60px 0" }}>
-          <div style={{ display: "flex", fontSize: 80, lineHeight: 1.1, padding: "14px 34px 22px", background: "#ffce4a", border: "8px solid #000", boxShadow: "12px 12px 0 #000", transform: "rotate(-1.5deg)" }}>{site.name}</div>
+          <div style={{ display: "flex", fontSize: 80, lineHeight: 1.1, padding: "14px 34px 22px", background: "#ffce4a", border: "6px solid #000" }}>{site.name}</div>
           <div style={{ display: "flex", fontSize: 38, marginTop: 40 }}>{LINE}</div>
         </div>
         <div style={{ display: "flex", justifyContent: "center", gap: 12, borderBottom: "50px solid #000" }}>

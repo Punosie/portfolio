@@ -71,9 +71,9 @@ export default function Blocks() {
           <g data-part="trolley"><Carriage /></g>
           <g data-part="claw"><Claw /></g>
         </svg>
-        {(["don", "gashan", "kachi", "shakin"] as SfxName[]).map((w) => (
+        {(["don", "gashan", "shakin"] as SfxName[]).map((w) => (
           <div key={w} data-sfx={w} className="pointer-events-none absolute left-0 top-0 z-20 opacity-0">
-            <Sfx word={w} fill={{ don: "#ffce4a", gashan: "#ff7b5c", kachi: "#fff", shakin: "#6cc8ff" }[w]} className={{ don: "w-24 sm:w-40", gashan: "w-44 sm:w-80", kachi: "w-20 sm:w-32", shakin: "w-52 sm:w-96" }[w]} />
+            <Sfx word={w} fill={{ don: "#ffce4a", gashan: "#ff7b5c", shakin: "#fff" }[w]} className={{ don: "w-20 sm:w-32", gashan: "w-36 sm:w-64", shakin: "w-40 sm:w-72" }[w]} />
           </div>
         ))}
       </div>
@@ -122,12 +122,17 @@ function start(
   const hand = { x: 0, y: 0, vx: 0, vy: 0, a: 0, open: 1 };
   let trolley = 0;
   let side = -1;
+  // How far apart the carriage and claw sit when idle, so the arm hangs open.
+  const rest = () => Math.min(H * 0.74, W * 0.7);
 
   /* ---- effects ---- */
   const last: Record<string, number> = {};
-  const pop = (word: SfxName, x: number, y: number, gap = 500) => {
-    if (still || clock - (last[word] ?? -1e9) < gap) return;
+  let busy = 0;
+  const pop = (word: SfxName, x: number, y: number, gap = 1500) => {
+    // One word on screen at a time.
+    if (still || clock < busy || clock - (last[word] ?? -1e9) < gap) return;
     last[word] = clock;
+    busy = clock + 750;
     const el = root.querySelector(`[data-sfx="${word}"]`) as HTMLElement;
     const at = `translate(${clamp(x - el.offsetWidth / 2, 4, W - el.offsetWidth - 4)}px,${clamp(y - el.offsetHeight / 2, 4, H - el.offsetHeight)}px)`;
     el.animate(
@@ -206,7 +211,8 @@ function start(
     });
     Composite.add(engine.world, items.map((i) => i.body));
     job = null;
-    trolley = hand.x = W * 0.5;
+    trolley = W / 2 - rest() / 2;
+    hand.x = W / 2 + rest() / 2;
     hand.y = H * 0.24;
     hand.vx = hand.vy = 0;
     svg.style.opacity = "1";
@@ -304,7 +310,7 @@ function start(
     if (!job) choose();
     const s = STEP / 1000;
     const top = Math.max(size * 0.62, 58);
-    let tx = W * 0.5;
+    let tx = W / 2 + rest() / 2;
     let ty = Math.max(top, H * 0.24);
     let lean = 0;
     let open = 1;
@@ -344,7 +350,7 @@ function start(
     }
     hand.x += hand.vx * s;
     hand.y += hand.vy * s;
-    trolley += (clamp(hand.x, 60, W - 60) - trolley) * 0.09;
+    trolley += (clamp(job ? hand.x : W / 2 - rest() / 2, 60, W - 60) - trolley) * (job ? 0.09 : 0.03);
     hand.a += (lean + clamp(-hand.vx * 0.00022, -0.34, 0.34) - hand.a) * 0.1;
     hand.open += (open - hand.open) * 0.16;
 
@@ -395,7 +401,6 @@ function start(
         item.since = since;
       } else item.state = "home";
       squash(item);
-      pop("kachi", to.x, to.y - size * 0.75, 1500);
       hand.vy -= 260;
       job = null;
     }
@@ -411,10 +416,10 @@ function start(
     const wrist = { x: hand.x + Math.sin(hand.a) * 20 * claw, y: hand.y - Math.cos(hand.a) * 20 * claw };
     const dx = wrist.x - base.x;
     const dy = wrist.y - base.y;
-    const link = Math.max(H * 0.5, 120);
+    const link = Math.max(H * 0.4, 96);
     const d = clamp(Math.hypot(dx, dy), 1, link * 1.98);
-    const want = trolley > W / 2 ? -1 : 1;
-    if (Math.abs(trolley - W / 2) > W * 0.08) side += (want - side) * 0.05;
+    const want = job && trolley <= W / 2 ? 1 : -1;
+    if (!job || Math.abs(trolley - W / 2) > W * 0.08) side += (want - side) * 0.05;
     const out = Math.sqrt(link * link - (d / 2) ** 2) * side;
     const elbow = { x: base.x + dx / 2 + (dy / d) * out, y: base.y + dy / 2 - (dx / d) * out };
     if (elbow.y < 34 * k) elbow.y = 34 * k;
@@ -481,6 +486,7 @@ function start(
     });
     job = null;
     last.gashan = -1e9;
+    busy = 0;
     pop("gashan", W / 2, H * 0.4);
   };
 

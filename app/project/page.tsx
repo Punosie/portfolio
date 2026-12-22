@@ -35,18 +35,17 @@ export default function ProjectsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="cel-coral cel bright">
+      <section className="bright bg-coral">
         <div className="shell py-10 sm:py-14">
-          <h1 className="title-card text-[clamp(3rem,14vw,4.5rem)] sm:text-8xl">Projects</h1>
-          <p className="mt-6 text-xl font-semibold sm:mt-8 leading-snug sm:text-2xl">
+          <h1 className="dela text-[clamp(2.75rem,13vw,4rem)] sm:text-7xl">Projects</h1>
+          <p className="mt-4 text-lg font-medium leading-snug sm:mt-6 sm:text-xl">
             Two big ones, and six smaller ones worth a look.
           </p>
         </div>
       </section>
       <FeaturedWork />
       <section>
-        <div className="shell flex items-center justify-between gap-6 py-14 sm:py-20">
-          <div>
+        <div className="shell pb-8 pt-14 sm:pb-10 sm:pt-20">
             <h2 className="heading">Six smaller ones</h2>
             <a
               href="https://github.com/Punosie?tab=repositories"
@@ -56,11 +55,10 @@ export default function ProjectsPage() {
             >
               Everything else is on GitHub
             </a>
-          </div>
         </div>
         <EarlierWork />
       </section>
-    <NextPage href="/about" colour="cel-sky" text="The person behind them" title="About me" />
+      <NextPage links={[{ href: "/about", text: "The person behind them", title: "About me", colour: "text-sky" }]} />
     </>
   );
 }

@@ -1,16 +1,19 @@
 import Link from "next/link";
 
-const edge = { left: "gutter-l pr-6 sm:pr-16 cut-l", right: "gutter-r gutter-l lg:!pl-20 cut-r", full: "gutter-l gutter-r" };
+type Next = { href: string; title: string; text: string; colour: string };
 
-export default function NextPage({
-  href, title, text, colour, side = "full",
-}: {
-  href: string; title: string; text: string; colour: string; side?: keyof typeof edge;
-}) {
+/** Where to go next, at the foot of a page. */
+export default function NextPage({ links }: { links: Next[] }) {
   return (
-    <Link href={href} className={`${colour} ${edge[side]} cel bright group block overflow-hidden py-12 sm:py-20`}>
-      <span className="block text-lg font-semibold sm:text-xl">{text}</span>
-      <span className="title-card mt-2 block text-5xl transition-transform duration-200 group-hover:translate-x-4 sm:text-7xl">{title}</span>
-    </Link>
+    <nav aria-label="Next" className="border-b border-neutral-800">
+      <div className="shell grid sm:grid-cols-2">
+        {links.map((l) => (
+          <Link key={l.href} href={l.href} className="group block py-7 sm:py-12 lg:even:pl-14">
+            <span className="block text-neutral-300">{l.text}</span>
+            <span className={`dela mt-1 block text-3xl transition-transform duration-200 group-hover:translate-x-2 sm:text-4xl ${l.colour}`}>{l.title}</span>
+          </Link>
+        ))}
+      </div>
+    </nav>
   );
 }

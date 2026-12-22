@@ -5,16 +5,12 @@ const GLYPHS: Record<string, string> = {
   ga: "M10 34H78Q79 80 64 91L52 84M42 8Q42 66 10 93M84 8L91 23M101 1L108 16",
   shi: "M20 12L44 25M10 42L34 55M12 91Q68 82 92 26",
   ya: "M14 58L78 46Q74 66 60 76M34 34L50 97",
-  ka: "M10 34H80Q81 80 66 91L54 84M44 8Q44 66 10 93",
-  chi: "M76 9Q52 22 20 24M6 52H94M52 20V52Q50 84 24 95",
-  tsu: "M20 46L28 66M44 40L52 60M82 42Q78 82 36 96",
   ki: "M14 34L82 22M8 64L90 51M42 5L60 97",
   long: "M8 52H92",
 };
 const WORDS = {
   don: ["do", "n"],
   gashan: ["ga", "shi", "ya", "n"],
-  kachi: ["ka", "chi", "tsu"],
   shakin: ["shi", "ya", "ki", "long", "n"],
 };
 
