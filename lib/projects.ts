@@ -4,10 +4,10 @@ export const projects = [
     title: "SK Stat",
     tagline: "From raw field data to thesis-ready tables.",
     description:
-      "Free statistics for agricultural research. 48 analyses, checked against R, statsmodels and SciPy to 4 decimals. Built with Shashank.",
+      "Free statistics for agricultural research. 55 analyses, checked against R, statsmodels and SciPy to 4 decimals. Built with Shashank.",
     stack: "Python, FastAPI, JavaScript",
     image: "/projects/sk-stat.webp",
-    alt: "SK Stat home page, with a search box for analyses and a 3D response surface",
+    alt: "SK Stat home page, with a field plan of 15 plots shaded by yield above the table of treatment means",
     links: [
       { label: "Open SK Stat", href: "https://sk-stat.vercel.app" },
       { label: "Code", href: "https://github.com/Punosie/sk-stat" },
